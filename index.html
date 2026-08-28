@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio - Convergencia de Series — laboratoriobest-IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --paper:#FBF8F1; --ink:#20201c; --blue:#2B5A93; --amber:#C77A40;
+  --green:#45785A; --rust:#BC5235; --violet:#6E4EAA;
+  --terra:#b57d4c; --marcaazul:#415a8e; --linea:#e4ddcf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:
+    linear-gradient(rgba(43,90,147,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43,90,147,.055) 1px, transparent 1px);
+  background-size:26px 26px; line-height:1.55; font-size:16.5px;
+}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.2}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* ===== Marca ===== */
+.marca{display:flex;align-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:1.12rem}
+.marca .dot{width:9px;height:9px;border-radius:50%;background:var(--terra);margin-right:8px;flex:0 0 auto}
+.marca .m1{color:#20201c}.marca .m2{color:var(--terra)}.marca .m3{color:var(--marcaazul)}
+header.top{background:rgba(251,248,241,.94);backdrop-filter:blur(4px);border-bottom:2px solid var(--linea);position:sticky;top:0;z-index:50;padding:10px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top-der{display:flex;align-items:center;gap:10px}
+.btn-inicio{font-family:"Hanken Grotesk",sans-serif;font-size:.85rem;padding:5px 12px;border:1.5px solid #c9c2b4;border-radius:999px;background:#fff;color:#20201c;cursor:pointer}
+.btn-inicio:hover{border-color:#20201c}
+.acttitulo{font-family:"Fraunces",serif;font-size:1.02rem;font-weight:600;color:#20201c;margin-top:2px}
+.bajada{font-size:.72rem;color:#6d675c;font-family:'Hanken Grotesk',sans-serif;font-weight:500}
+#progresoTop{font-size:.85rem;font-weight:600;color:var(--blue);white-space:nowrap}
+
+/* ===== Vistas ===== */
+.vista{display:block}
+.vista.oculta{position:absolute;left:-99999px;top:0;width:100%;visibility:hidden}
+
+/* ===== Portada ===== */
+#vPortada{padding:44px 0 60px}
+.tarj{background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:26px 24px;box-shadow:0 2px 10px rgba(32,32,28,.05)}
+#vPortada h1{font-size:1.75rem;color:var(--blue);margin-bottom:6px}
+.sub{color:#6d675c;margin-bottom:18px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.campo input,.campo select{width:100%;padding:10px 12px;border:1.5px solid var(--linea);border-radius:9px;font:inherit;background:#fff}
+.campo input:focus,.campo select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.aviso{background:#fdf3e7;border:1.5px solid #ecd9bd;border-left:5px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:.92rem;margin:16px 0}
+.btn{display:inline-block;border:none;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn-azul{background:var(--blue);color:#fff}
+.btn-verde{background:var(--green);color:#fff}
+.btn-borde{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn-gris{background:#eee8db;color:#6d675c}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ===== Ejercicios ===== */
+#vActividad{padding:26px 0 70px}
+.nivel-titulo{font-size:1.15rem;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.nivel-chip{font-family:'Hanken Grotesk',sans-serif;font-size:.72rem;font-weight:700;color:#fff;border-radius:20px;padding:3px 10px}
+.n1 .nivel-chip{background:var(--blue)} .n2 .nivel-chip{background:var(--green)} .n3 .nivel-chip{background:var(--violet)} .n4 .nivel-chip{background:var(--rust)}
+.ej{background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:20px 20px 16px;margin-bottom:18px;box-shadow:0 2px 8px rgba(32,32,28,.04);border-top:5px solid var(--blue)}
+.ej.n2{border-top-color:var(--green)} .ej.n3{border-top-color:var(--violet)} .ej.n4{border-top-color:var(--rust)}
+.ej-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.ej-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem}
+.ej-pts{font-size:.8rem;color:#6d675c;font-weight:600}
+.enun{margin:6px 0 12px;overflow-x:auto;padding:4px 2px}
+.pregunta{font-weight:600;font-size:.95rem;margin:12px 0 7px}
+.opcAB{display:flex;gap:10px;flex-wrap:wrap}
+.opc{border:1.5px solid var(--linea);background:#fdfcf8;border-radius:9px;padding:8px 14px;cursor:pointer;font:inherit;transition:border-color .12s, background .12s;text-align:left}
+.opc:hover{border-color:var(--blue)}
+.opc.sel{border-color:var(--blue);background:#eef3fa;box-shadow:inset 0 0 0 1px var(--blue)}
+.opcB{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.opcB{grid-template-columns:1fr}}
+.ej.congelado .opc{cursor:default;opacity:.85}
+.ej.congelado .opc:hover{border-color:var(--linea)}
+.ej.congelado .opc.sel:hover{border-color:var(--blue)}
+.opc.ok-marca{border-color:var(--green);background:#eef5f0;box-shadow:inset 0 0 0 1px var(--green)}
+.opc.mal-marca{border-color:var(--rust);background:#faeeea;box-shadow:inset 0 0 0 1px var(--rust)}
+.fila-conf{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fb{border-radius:10px;padding:10px 14px;font-size:.93rem;margin-top:12px}
+.fb.ok{background:#eef5f0;border:1.5px solid #cfe0d5;border-left:5px solid var(--green)}
+.fb.parcial{background:#fdf3e7;border:1.5px solid #ecd9bd;border-left:5px solid var(--amber)}
+.fb.mal{background:#faeeea;border:1.5px solid #ecd0c6;border-left:5px solid var(--rust)}
+
+/* ===== Resolución en pasos ===== */
+.btn-resol{margin-top:12px;background:#f4f0e6;color:var(--ink);border:1.5px solid var(--linea);border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;font-size:.9rem}
+.resol{margin-top:10px}
+.paso{border:1.5px solid var(--linea);border-radius:9px;margin-bottom:7px;background:#fdfcf8;overflow:hidden}
+.paso>button{width:100%;text-align:left;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.paso>button .flecha{transition:transform .15s;color:var(--amber)}
+.paso.abierto>button .flecha{transform:rotate(90deg)}
+.paso .cuerpo{max-height:0;overflow:hidden;transition:max-height .22s ease;padding:0 12px}
+.paso.abierto .cuerpo{max-height:600px;padding:2px 12px 12px;overflow-x:auto}
+
+/* ===== Resultados ===== */
+#vResultados{padding:36px 0 70px}
+.punt-grande{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;color:var(--blue);text-align:center;margin:8px 0 2px}
+.punt-sub{text-align:center;color:#6d675c;margin-bottom:18px}
+.desglose{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:620px){.desglose{grid-template-columns:repeat(2,1fr)}}
+.dcaja{border:1.5px solid var(--linea);border-radius:10px;padding:12px;text-align:center;background:#fdfcf8}
+.dcaja .dn{font-size:.78rem;font-weight:700;color:#6d675c;text-transform:uppercase;letter-spacing:.04em}
+.dcaja .dv{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700}
+.d1 .dv{color:var(--blue)}.d2 .dv{color:var(--green)}.d3 .dv{color:var(--violet)}.d4 .dv{color:var(--rust)}
+
+/* ===== Modal ===== */
+#modalReset{position:fixed;inset:0;background:rgba(32,32,28,.45);z-index:200;align-items:center;justify-content:center;padding:18px;display:none}
+#modalReset.abierto{display:flex}
+.modal-caja{background:#fff;border-radius:14px;padding:22px;max-width:420px;width:100%}
+.modal-caja h3{margin-bottom:8px;color:var(--rust)}
+.modal-acciones{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+
+/* ===== Informe (impresión) ===== */
+#informe{position:absolute;left:-99999px;top:0;width:19cm;background:#fff;color:#000;font-size:12px;padding:0}
+#informe.captura{left:0;top:0;z-index:-1;width:794px;padding:10px}
+#informe h2{font-size:16px;margin:8px 0 2px}
+#informe .imarca{display:flex;align-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:14px}
+#informe .imarca .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);margin-right:6px}
+#informe table{width:100%;border-collapse:collapse;margin-top:10px}
+#informe th,#informe td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:middle}
+#informe th{background:#f0ece2;font-size:11px}
+#informe .ifila{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+#informe .isello{font-size:10px;color:#444;margin-top:10px}
+#informe .isubtot td{background:#f7f4ec;font-weight:700}
+@media print{
+  body{background:#fff}
+  header.top,#vPortada,#vActividad,#vResultados,#modalReset,footer{display:none!important}
+  #informe{position:static;left:auto;visibility:visible;width:auto}
+}
+
+footer{border-top:2px solid var(--linea);padding:22px 0 30px;margin-top:10px}
+footer .wrap{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+footer .frase{font-family:'Fraunces',serif;font-style:italic;color:#6d675c}
+.oculto-suave{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="marca"><span class="dot"></span><span class="m1">laboratorio</span><span class="m2">best</span><span class="m3">-IA</span></div>
+      <div class="acttitulo">Laboratorio - Convergencia de Series</div>
+      <div class="bajada">Prof. Ariel L. Cardozo Delgado · Escuela Philips</div>
+    </div>
+    <div class="top-der"><button type="button" id="btnInicio" class="btn-inicio oculto-suave">Inicio</button><div id="progresoTop"></div></div>
+  </div>
+</header>
+
+<!-- ============ PORTADA ============ -->
+<section id="vPortada" class="vista">
+  <div class="wrap">
+    <div class="tarj">
+      <h1>Laboratorio - Convergencia de Series</h1>
+      <p class="sub">Series numéricas — clasificación y justificación</p>
+      <p>Vas a resolver <strong>16 ejercicios</strong> sorteados en cuatro niveles: geométricas y condición necesaria, comparación e integral, cociente y raíz, y series alternadas. En cada uno respondés dos cosas: cómo se comporta la serie, y una segunda pregunta que puede ser el <strong>criterio</strong> que la decide, la <strong>suma</strong>, la <strong>razón</strong> o la <strong>justificación</strong> (según el ejercicio). En las alternadas la primera pregunta distingue convergencia <strong>absoluta</strong>, <strong>condicional</strong> o <strong>divergencia</strong>.</p>
+      <div class="aviso">
+        <strong>Importante:</strong> cada ejercicio tiene <strong>un solo intento</strong>. Elegí las dos respuestas con calma y recién después tocá <em>Confirmar</em>: ahí se congela y ves la corrección con su resolución. Al final generás el informe en PDF y lo subís al Classroom.
+      </div>
+      <p style="font-size:.9rem;color:#6d675c;margin-bottom:16px">Puntaje: cada ejercicio vale 6 puntos (3 + 3) sobre 96, más 4 puntos por completar la actividad. Total: 100.</p>
+      <div id="formInicio">
+      <div class="campo">
+        <label for="inNombre">Apellido y nombre</label>
+        <input id="inNombre" type="text" autocomplete="name" placeholder="Ej.: Pérez, Juana">
+      </div>
+      <div class="campo">
+        <label for="inDiv">División</label>
+        <select id="inDiv">
+          <option value="">Elegí tu división…</option>
+          <option>5ET</option>
+          <option>5FT</option>
+        </select>
+      </div>
+      <button class="btn btn-azul" id="btnComenzar">Comenzar la actividad</button>
+      <p id="errPortada" style="color:var(--rust);font-size:.9rem;margin-top:8px" class="oculto-suave">Completá tu nombre y elegí la división para empezar.</p>
+      </div>
+      <div id="bloqueContinuar" class="oculto-suave">
+        <p style="font-size:.92rem;color:#6d675c">Tu actividad ya está en curso: el sorteo y tus respuestas confirmadas se conservan.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-azul" id="btnContinuar">Volver a la actividad</button>
+          <button class="btn btn-gris" id="btnResetPortada">Reiniciar actividad</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVIDAD ============ -->
+<section id="vActividad" class="vista oculta">
+  <div class="wrap">
+    <div id="listaEj"></div>
+    <div style="text-align:center;margin-top:22px">
+      <button class="btn btn-verde oculto-suave" id="btnVerResultados">Ver mis resultados</button>
+    </div>
+    <div style="text-align:center;margin-top:34px">
+      <button class="btn btn-gris" id="btnAbrirReset" style="font-size:.85rem">Reiniciar actividad</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="vResultados" class="vista oculta">
+  <div class="wrap">
+    <div class="tarj">
+      <h2 style="text-align:center;color:var(--blue)">Resultado final</h2>
+      <div class="punt-grande" id="rPuntaje"></div>
+      <div class="punt-sub">sobre 100 puntos</div>
+      <div class="desglose">
+        <div class="dcaja d1"><div class="dn">Nivel 1 · Geométricas y cond. necesaria</div><div class="dv" id="rN1"></div></div>
+        <div class="dcaja d2"><div class="dn">Nivel 2 · Comparación e integral</div><div class="dv" id="rN2"></div></div>
+        <div class="dcaja d3"><div class="dn">Nivel 3 · Cociente y raíz</div><div class="dv" id="rN3"></div></div>
+        <div class="dcaja d4"><div class="dn">Nivel 4 · Alternadas</div><div class="dv" id="rN4"></div></div>
+      </div>
+      <p id="rDatos" style="font-size:.92rem;color:#6d675c"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-azul" id="btnDescargar">Descargar informe (PDF)</button>
+        <button class="btn btn-borde" id="btnImprimir">Imprimir / guardar manual</button>
+        <p id="msgDescarga" class="oculto-suave" style="font-size:.88rem;color:#6d675c;margin-top:8px">Generando el PDF…</p>
+        <button class="btn btn-borde" id="btnVolverEj">Revisar mis ejercicios</button>
+      </div>
+      <p style="font-size:.85rem;color:#6d675c;margin-top:12px">En el diálogo de impresión elegí <strong>"Guardar como PDF"</strong> y subí el archivo al Classroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODAL RESET ============ -->
+<div id="modalReset">
+  <div class="modal-caja">
+    <h3>¿Reiniciar la actividad?</h3>
+    <p style="font-size:.93rem">Se borran el sorteo, todas tus respuestas y el puntaje. Esta acción no se puede deshacer.</p>
+    <p style="font-size:.93rem;color:var(--rust)"><strong>El reinicio queda registrado:</strong> tu informe va a indicar el número de intento.</p>
+    <div class="modal-acciones">
+      <button class="btn btn-gris" id="btnCancelarReset">Cancelar</button>
+      <button class="btn" style="background:var(--rust);color:#fff" id="btnConfirmarReset">Sí, reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INFORME IMPRIMIBLE ============ -->
+<div id="informe" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="marca"><span class="dot"></span><span class="m1">laboratorio</span><span class="m2">best</span><span class="m3">-IA</span></div>
+    <div class="frase">"La matemática no exige genios, exige constancia."</div>
+    <div class="bajada">Prof. Ariel L. Cardozo Delgado</div>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var CLAVE='lab_act1_criterios_v2';
+var CLAVE_INT='lab_act1_criterios_intentos';
+function leerIntentos(){try{return parseInt(localStorage.getItem(CLAVE_INT)||'0',10)||0;}catch(e){return 0;}}
+function guardarIntentos(v){try{localStorage.setItem(CLAVE_INT,String(v));}catch(e){}}
+var CRITERIOS=['Serie geométrica','Serie p','Condición necesaria de convergencia','Comparación directa','Comparación por límite','Cociente (D\u2019Alembert)','Raíz (Cauchy)','Criterio de la integral'];
+
+/* ================= BANCO ================= */
+var BANCO=[{"id": "n1a", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{3\\cdot 2^{\\,n+1}}{5^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{3\\cdot 2^{n+1}}{5^{n}}\\)", "opsB": ["\\(S=\\dfrac{2}{3}\\)", "\\(S=4\\)", "\\(S=10\\)", "\\(S=\\dfrac{12}{5}\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "Separamos la potencia desplazada: \\(2^{\\,n+1}=2\\cdot 2^{\\,n}\\). Entonces \\[a_n=\\frac{3\\cdot 2\\cdot 2^{\\,n}}{5^{\\,n}}=6\\left(\\frac{2}{5}\\right)^{\\!n}.\\] Es una serie geométrica de razón \\(r=\\tfrac{2}{5}\\) con coeficiente 6."}, {"t": "Clasificar por la razón", "c": "Como \\(|r|=\\tfrac{2}{5}\\) y \\(0 &lt; \\tfrac{2}{5} &lt; 1\\), la serie geométrica <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 1", "c": "\\[S=\\sum_{n=1}^{\\infty}6\\left(\\frac{2}{5}\\right)^{\\!n}=6\\cdot\\frac{\\tfrac{2}{5}}{1-\\tfrac{2}{5}}=6\\cdot\\frac{2}{3}=4.\\] Ojo: la suma arranca en \\(n=1\\); si usás \\(\\tfrac{a}{1-r}\\) con \\(a=6\\) estás sumando el término de \\(n=0\\) de más y te da 10."}]}, {"id": "n1b", "nivel": 1, "sub": "geo", "okA": "D", "tipoB": "razon", "pregB": "¿Cuál es la razón de esta serie geométrica?", "enun": "\\[\\sum_{n=0}^{\\infty}\\frac{5^{\\,n-1}}{2\\cdot 4^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=0}^{\\infty}\\frac{5^{n-1}}{2\\cdot 4^{n}}\\)", "opsB": ["\\(r=\\dfrac{4}{5}\\)", "\\(r=\\dfrac{5}{8}\\)", "\\(r=\\dfrac{5}{4}\\)", "\\(r=\\dfrac{1}{2}\\)"], "okB": [2], "resol": [{"t": "Reescribir el término general", "c": "\\(5^{\\,n-1}=\\dfrac{5^{\\,n}}{5}\\), entonces \\[a_n=\\frac{5^{\\,n}}{5\\cdot 2\\cdot 4^{\\,n}}=\\frac{1}{10}\\left(\\frac{5}{4}\\right)^{\\!n}.\\] La razón es \\(r=\\tfrac{5}{4}\\); el \\(\\tfrac{1}{10}\\) es solo un coeficiente, no cambia la razón."}, {"t": "Clasificar", "c": "Como \\(r=\\tfrac{5}{4}\\geq 1\\), el término general crece sin freno: no tiende a 0. La serie <strong>diverge</strong> y no tiene suma."}]}, {"id": "n1c", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{3^{\\,n+2}}{2^{\\,2n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{3^{n+2}}{2^{2n}}\\)", "opsB": ["\\(S=27\\)", "\\(S=3\\)", "\\(S=\\dfrac{27}{4}\\)", "\\(S=36\\)"], "okB": [0], "resol": [{"t": "Reescribir el término general", "c": "Dos movimientos: \\(3^{\\,n+2}=9\\cdot 3^{\\,n}\\) y \\(2^{\\,2n}=(2^2)^n=4^{\\,n}\\). Entonces \\[a_n=9\\left(\\frac{3}{4}\\right)^{\\!n}.\\] Geométrica de razón \\(r=\\tfrac{3}{4}\\), coeficiente 9."}, {"t": "Clasificar por la razón", "c": "\\(|r|=\\tfrac{3}{4} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 1", "c": "\\[S=9\\cdot\\frac{\\tfrac{3}{4}}{1-\\tfrac{3}{4}}=9\\cdot 3=27.\\] Si te dio 36, sumaste también el término de \\(n=0\\); si te dio 3, te olvidaste del coeficiente 9."}]}, {"id": "g1", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2\\cdot 3^{\\,n-1}}{4^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2\\cdot 3^{n-1}}{4^{n}}\\)", "opsB": ["\\(S=3\\)", "\\(S=2\\)", "\\(S=\\dfrac{1}{2}\\)", "\\(S=\\dfrac{8}{3}\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "\\(3^{\\,n-1}=\\dfrac{3^{\\,n}}{3}\\), entonces \\[a_n=\\frac{2}{3}\\cdot\\frac{3^{\\,n}}{4^{\\,n}}=\\frac{2}{3}\\left(\\frac{3}{4}\\right)^{\\!n}.\\] Geométrica de razón \\(r=\\tfrac{3}{4}\\), coeficiente \\(\\tfrac{2}{3}\\)."}, {"t": "Clasificar por la razón", "c": "Regla de las geométricas: si \\(|r| &lt; 1\\) la serie converge; si \\(|r|\\geq 1\\), diverge. Acá \\(|r|=\\tfrac{3}{4} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 1", "c": "\\[S=\\dfrac{2}{3}\\cdot\\frac{\\dfrac{3}{4}}{1-\\tfrac{3}{4}}=\\dfrac{2}{3}\\cdot\\frac{\\dfrac{3}{4}}{\\dfrac{1}{4}}=\\dfrac{2}{3}\\cdot 3=2.\\] Primero resolvé el denominador: \\(1-\\tfrac{3}{4}=\\tfrac{1}{4}\\); después la división de fracciones: \\(\\tfrac{3}{4}\\div \\tfrac{1}{4}=3\\). El primer término sumado es el de \\(n=1\\): si arrancás un término antes te da \\(\\dfrac{8}{3}\\); si olvidás el coeficiente, \\(3\\)."}]}, {"id": "g2", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=0}^{\\infty}\\frac{5^{\\,n+1}}{6^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=0}^{\\infty}\\frac{5^{n+1}}{6^{n}}\\)", "opsB": ["\\(S=6\\)", "\\(S=30\\)", "\\(S=5\\)", "\\(S=36\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "\\(5^{\\,n+1}=5\\cdot 5^{\\,n}\\), entonces \\[a_n=5\\left(\\frac{5}{6}\\right)^{\\!n}.\\] Geométrica de razón \\(r=\\tfrac{5}{6}\\), coeficiente 5. Ojo: esta serie arranca en \\(n=0\\)."}, {"t": "Clasificar por la razón", "c": "Regla de las geométricas: si \\(|r| &lt; 1\\) la serie converge; si \\(|r|\\geq 1\\), diverge. Acá \\(|r|=\\tfrac{5}{6} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 0", "c": "\\[S=5\\cdot\\frac{1}{1-\\tfrac{5}{6}}=5\\cdot\\frac{1}{\\dfrac{1}{6}}=5\\cdot 6=30.\\] Primero resolvé el denominador: \\(1-\\tfrac{5}{6}=\\tfrac{1}{6}\\); después la división de fracciones: \\(1\\div \\tfrac{1}{6}=6\\). El primer término sumado es el de \\(n=0\\): si arrancás un término antes te da \\(36\\); si olvidás el coeficiente, \\(6\\)."}]}, {"id": "g3", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{4^{\\,n-1}}{5^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{4^{n-1}}{5^{n}}\\)", "opsB": ["\\(S=4\\)", "\\(S=1\\)", "\\(S=\\dfrac{1}{5}\\)", "\\(S=\\dfrac{5}{4}\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "\\(4^{\\,n-1}=\\dfrac{4^{\\,n}}{4}\\), entonces \\[a_n=\\frac{1}{4}\\left(\\frac{4}{5}\\right)^{\\!n}.\\] Geométrica de razón \\(r=\\tfrac{4}{5}\\), coeficiente \\(\\tfrac{1}{4}\\)."}, {"t": "Clasificar por la razón", "c": "Regla de las geométricas: si \\(|r| &lt; 1\\) la serie converge; si \\(|r|\\geq 1\\), diverge. Acá \\(|r|=\\tfrac{4}{5} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 1", "c": "\\[S=\\dfrac{1}{4}\\cdot\\frac{\\dfrac{4}{5}}{1-\\tfrac{4}{5}}=\\dfrac{1}{4}\\cdot\\frac{\\dfrac{4}{5}}{\\dfrac{1}{5}}=\\dfrac{1}{4}\\cdot 4=1.\\] Primero resolvé el denominador: \\(1-\\tfrac{4}{5}=\\tfrac{1}{5}\\); después la división de fracciones: \\(\\tfrac{4}{5}\\div \\tfrac{1}{5}=4\\). El primer término sumado es el de \\(n=1\\): si arrancás un término antes te da \\(\\dfrac{5}{4}\\); si olvidás el coeficiente, \\(4\\)."}]}, {"id": "g4", "nivel": 1, "sub": "geo", "okA": "C", "tipoB": "suma", "pregB": "La serie converge. ¿Cuánto vale su suma?", "enun": "\\[\\sum_{n=2}^{\\infty} 2^{\\,3-n}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}2^{3-n}\\)", "opsB": ["\\(S=\\dfrac{1}{2}\\)", "\\(S=4\\)", "\\(S=2\\)", "\\(S=8\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "\\(2^{\\,3-n}=2^{3}\\cdot 2^{-n}=8\\left(\\dfrac{1}{2}\\right)^{\\!n}\\). Geométrica de razón \\(r=\\tfrac{1}{2}\\), coeficiente 8. Atención al inicio: arranca en \\(n=2\\)."}, {"t": "Clasificar por la razón", "c": "Regla de las geométricas: si \\(|r| &lt; 1\\) la serie converge; si \\(|r|\\geq 1\\), diverge. Acá \\(|r|=\\tfrac{1}{2} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>."}, {"t": "Calcular la suma desde n = 2", "c": "\\[S=8\\cdot\\frac{\\dfrac{1}{4}}{1-\\tfrac{1}{2}}=8\\cdot\\frac{\\dfrac{1}{4}}{\\dfrac{1}{2}}=8\\cdot \\dfrac{1}{2}=4.\\] Primero resolvé el denominador: \\(1-\\tfrac{1}{2}=\\tfrac{1}{2}\\); después la división de fracciones: \\(\\tfrac{1}{4}\\div \\tfrac{1}{2}=\\tfrac{1}{2}\\). El primer término sumado es el de \\(n=2\\): si arrancás un término antes te da \\(8\\); si olvidás el coeficiente, \\(\\dfrac{1}{2}\\)."}]}, {"id": "g5", "nivel": 1, "sub": "geo", "okA": "D", "tipoB": "razon", "pregB": "¿Cuál es la razón de esta serie geométrica?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2\\cdot 7^{\\,n-2}}{6^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2\\cdot 7^{n-2}}{6^{n}}\\)", "opsB": ["\\(r=\\dfrac{6}{7}\\)", "\\(r=\\dfrac{7}{6}\\)", "\\(r=\\dfrac{2}{7}\\)", "\\(r=\\dfrac{7}{12}\\)"], "okB": [1], "resol": [{"t": "Reescribir el término general", "c": "\\(7^{\\,n-2}=\\dfrac{7^{\\,n}}{49}\\), entonces \\[a_n=\\frac{2}{49}\\left(\\frac{7}{6}\\right)^{\\!n}.\\] La razón es \\(r=\\tfrac{7}{6}\\); el \\(\\tfrac{2}{49}\\) es coeficiente."}, {"t": "Clasificar", "c": "Como \\(|r|=\\tfrac{7}{6}\\geq 1\\), el término general no tiende a 0: la serie <strong>diverge</strong> y no tiene suma."}]}, {"id": "g6", "nivel": 1, "sub": "geo", "okA": "D", "tipoB": "razon", "pregB": "¿Cuál es la razón de esta serie geométrica?", "enun": "\\[\\sum_{n=0}^{\\infty}\\frac{3^{\\,2n}}{8^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=0}^{\\infty}\\frac{3^{2n}}{8^{n}}\\)", "opsB": ["\\(r=\\dfrac{3}{8}\\)", "\\(r=\\dfrac{8}{9}\\)", "\\(r=\\dfrac{9}{8}\\)", "\\(r=\\dfrac{6}{8}\\)"], "okB": [2], "resol": [{"t": "Reescribir el término general", "c": "\\(3^{\\,2n}=(3^{2})^{n}=9^{\\,n}\\), entonces \\[a_n=\\left(\\frac{9}{8}\\right)^{\\!n}.\\] La razón es \\(r=\\tfrac{9}{8}\\)."}, {"t": "Clasificar", "c": "Como \\(|r|=\\tfrac{9}{8}\\geq 1\\), el término general no tiende a 0: la serie <strong>diverge</strong> y no tiene suma."}]}, {"id": "g7", "nivel": 1, "sub": "geo", "okA": "D", "tipoB": "razon", "pregB": "¿Cuál es la razón de esta serie geométrica?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{6^{\\,n+1}}{5\\cdot 4^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{6^{n+1}}{5\\cdot 4^{n}}\\)", "opsB": ["\\(r=\\dfrac{3}{2}\\)", "\\(r=\\dfrac{2}{3}\\)", "\\(r=\\dfrac{6}{5}\\)", "\\(r=\\dfrac{6}{4}\\cdot\\dfrac{1}{5}\\)"], "okB": [0], "resol": [{"t": "Reescribir el término general", "c": "\\(6^{\\,n+1}=6\\cdot 6^{\\,n}\\), entonces \\[a_n=\\frac{6}{5}\\cdot\\frac{6^{\\,n}}{4^{\\,n}}=\\frac{6}{5}\\left(\\frac{3}{2}\\right)^{\\!n},\\] porque \\(\\tfrac{6}{4}=\\tfrac{3}{2}\\). La razón es \\(r=\\tfrac{3}{2}\\)."}, {"t": "Clasificar", "c": "Como \\(|r|=\\tfrac{3}{2}\\geq 1\\), el término general no tiende a 0: la serie <strong>diverge</strong> y no tiene suma."}]}, {"id": "g8", "nivel": 1, "sub": "geo", "okA": "D", "tipoB": "razon", "pregB": "¿Cuál es la razón de esta serie geométrica?", "enun": "\\[\\sum_{n=2}^{\\infty}\\frac{4^{\\,n}}{3^{\\,n+1}}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\frac{4^{n}}{3^{n+1}}\\)", "opsB": ["\\(r=\\dfrac{3}{4}\\)", "\\(r=\\dfrac{4}{9}\\)", "\\(r=\\dfrac{1}{3}\\)", "\\(r=\\dfrac{4}{3}\\)"], "okB": [3], "resol": [{"t": "Reescribir el término general", "c": "\\(3^{\\,n+1}=3\\cdot 3^{\\,n}\\), entonces \\[a_n=\\frac{1}{3}\\left(\\frac{4}{3}\\right)^{\\!n}.\\] La razón es \\(r=\\tfrac{4}{3}\\)."}, {"t": "Clasificar", "c": "Como \\(|r|=\\tfrac{4}{3}\\geq 1\\), el término general no tiende a 0: la serie <strong>diverge</strong> y no tiene suma."}]}, {"id": "n1d", "nivel": 1, "sub": "cn", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=2}^{\\infty}\\frac{(2n+1)\\,4n^{2}}{n+3n^{3}}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\frac{(2n+1)4n^{2}}{n+3n^{3}}\\)", "opsB": null, "okB": [2], "resol": [{"t": "Expandir numerador y denominador", "c": "Numerador: \\((2n+1)\\cdot 4n^{2}=8n^{3}+4n^{2}\\). Denominador: \\(3n^{3}+n\\). Los dos son polinomios de <strong>grado 3</strong>."}, {"t": "Calcular el límite del término general", "c": "\\[\\lim_{n\\to\\infty}a_n=\\lim_{n\\to\\infty}\\frac{8n^{3}+4n^{2}}{3n^{3}+n}=\\frac{8}{3},\\] cociente de los coeficientes principales."}, {"t": "Aplicar la condición necesaria de convergencia", "c": "Como \\(\\lim a_n=\\tfrac{8}{3}\\neq 0\\), la serie <strong>diverge</strong>. Recordá que esta condición solo sirve para detectar divergencia: si el límite diera 0, no decidiría nada."}]}, {"id": "c1", "nivel": 1, "sub": "cn", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{3n^{2}+2}{5n^{2}+n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{3n^{2}+2}{5n^{2}+n}\\)", "opsB": null, "okB": [2], "resol": [{"t": "Mirar los grados", "c": "Numerador y denominador son polinomios de <strong>grado 2</strong>: el término general no puede achicarse hasta 0."}, {"t": "Calcular el límite del término general", "c": "\\[\\lim_{n\\to\\infty}\\frac{3n^{2}+2}{5n^{2}+n}=\\frac{3}{5}\\neq 0.\\]"}, {"t": "Aplicar la condición necesaria", "c": "Como \\(\\lim a_n=\\tfrac{3}{5}\\neq 0\\), la serie <strong>diverge</strong>. Antes de comparar o usar criterios pesados, siempre conviene chequear primero este límite."}]}, {"id": "c2", "nivel": 1, "sub": "cn", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2n}{\\sqrt{4n^{2}+9}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2n}{\\sqrt{4n^{2}+9}}\\)", "opsB": null, "okB": [2], "resol": [{"t": "Analizar el término general", "c": "Para \\(n\\) grande, \\(\\sqrt{4n^{2}+9}\\sim\\sqrt{4n^{2}}=2n\\). El término se parece a \\(\\tfrac{2n}{2n}=1\\)."}, {"t": "Calcular el límite con precisión", "c": "\\[\\lim_{n\\to\\infty}\\frac{2n}{\\sqrt{4n^{2}+9}}=\\lim_{n\\to\\infty}\\frac{2n}{2n\\sqrt{1+\\tfrac{9}{4n^{2}}}}=\\frac{2}{2}=1\\neq 0.\\]"}, {"t": "Aplicar la condición necesaria", "c": "\\(\\lim a_n=1\\neq 0\\Rightarrow\\) la serie <strong>diverge</strong>: estamos sumando infinitas veces algo que se acerca a 1."}]}, {"id": "c3", "nivel": 1, "sub": "cn", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2^{\\,n}+3}{2^{\\,n}+7}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2^{n}+3}{2^{n}+7}\\)", "opsB": null, "okB": [2], "resol": [{"t": "Analizar el término general", "c": "Numerador y denominador están dominados por \\(2^{\\,n}\\). Dividiendo arriba y abajo por \\(2^{\\,n}\\): \\[a_n=\\frac{1+\\tfrac{3}{2^{n}}}{1+\\tfrac{7}{2^{n}}}.\\]"}, {"t": "Calcular el límite", "c": "Las fracciones \\(\\tfrac{3}{2^{n}}\\) y \\(\\tfrac{7}{2^{n}}\\) tienden a 0, así que \\(\\lim a_n=\\tfrac{1}{1}=1\\neq 0\\)."}, {"t": "Aplicar la condición necesaria", "c": "\\(\\lim a_n=1\\neq 0\\Rightarrow\\) la serie <strong>diverge</strong>. Acordate: esta condición solo detecta divergencia; si el límite diera 0, no decidiría nada."}]}, {"id": "c4", "nivel": 1, "sub": "cn", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(1+\\frac{1}{n}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(1+\\frac{1}{n}\\right)^{n}\\)", "opsB": null, "okB": [2], "resol": [{"t": "Reconocer el límite famoso", "c": "El término general es exactamente la sucesión que define al número \\(e\\): \\[\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^{\\!n}=e\\approx 2{,}718.\\]"}, {"t": "Aplicar la condición necesaria", "c": "Como \\(\\lim a_n=e\\neq 0\\), la serie <strong>diverge</strong>. Cada término que sumás está cada vez más cerca de \\(e\\): la suma se dispara."}]}, {"id": "n2a", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{5+3n}{2\\sqrt{n^{5}}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{5+3n}{2\\sqrt{n^{5}}}\\)", "opsB": null, "okB": [3, 4, 7], "resol": [{"t": "Detectar el comportamiento dominante", "c": "\\(\\sqrt{n^{5}}=n^{5/2}\\). Para \\(n\\) grande, \\(5+3n\\) se comporta como \\(3n\\), así que \\[a_n\\ \\sim\\ \\frac{3n}{2n^{5/2}}=\\frac{3}{2}\\cdot\\frac{1}{n^{3/2}}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{3/2}}\\), armamos el cociente (dividir por \\(b_n\\) es multiplicar por \\(n^{3/2}\\)): \\[\\frac{a_n}{b_n}=\\frac{5+3n}{2n^{5/2}}\\cdot n^{3/2}=\\frac{5+3n}{2n}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{3}{2}\\] (cociente de los coeficientes principales), finito y positivo: las dos series se comportan igual."}, {"t": "Concluir con la serie p", "c": "\\(\\sum\\frac{1}{n^{3/2}}\\) es una serie \\(p\\) con \\(p=\\tfrac{3}{2} > 1\\): converge. Por lo tanto la serie <strong>converge</strong>."}, {"t": "Caminos alternativos", "c": "Directa: para \\(n\\geq 1\\), \\(5+3n\\leq 8n\\Rightarrow a_n\\leq\\dfrac{4}{n^{3/2}}\\). Integral: \\(f(x)=\\dfrac{5+3x}{2x^{5/2}}\\) es positiva y decreciente, y su primitiva es elemental (potencias): también decide. Todos valen."}]}, {"id": "n2b", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=2}^{\\infty}\\sqrt[3]{\\frac{5n}{4+n^{7}}}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\sqrt[3]{\\frac{5n}{4+n^{7}}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Mirar adentro de la raíz", "c": "Para \\(n\\) grande el 4 es despreciable frente a \\(n^{7}\\): \\[\\frac{5n}{4+n^{7}}\\ \\sim\\ \\frac{5n}{n^{7}}=\\frac{5}{n^{6}},\\] restando exponentes."}, {"t": "Sacar la raíz cúbica del comportamiento", "c": "\\[a_n\\sim\\sqrt[3]{\\frac{5}{n^{6}}}=\\frac{\\sqrt[3]{5}}{n^{2}}.\\] La serie se comporta como una serie \\(p\\) con \\(p=2\\)."}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{2}}\\), metemos el \\(n^{2}\\) adentro de la raíz cúbica como \\(n^{6}\\): \\[\\frac{a_n}{b_n}=\\sqrt[3]{\\frac{5n}{4+n^{7}}}\\cdot n^{2}=\\sqrt[3]{\\frac{5n\\cdot n^{6}}{4+n^{7}}}=\\sqrt[3]{\\frac{5n^{7}}{n^{7}+4}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\sqrt[3]{5},\\] finito y positivo. Como \\(\\sum\\frac{1}{n^{2}}\\) converge, la serie <strong>converge</strong>."}, {"t": "Camino alternativo: comparación directa", "c": "\\(4+n^{7} > n^{7}\\Rightarrow a_n &lt; \\dfrac{\\sqrt[3]{5}}{n^{2}}\\), mayorante convergente. También concluye."}]}, {"id": "n2c", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n+3}{\\sqrt{n^{3}+1}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n+3}{\\sqrt{n^{3}+1}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Detectar el comportamiento dominante", "c": "\\[a_n\\ \\sim\\ \\frac{n}{\\sqrt{n^{3}}}=\\frac{1}{\\sqrt{n}}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{\\sqrt{n}}\\), metemos todo dentro de una sola raíz: \\[\\frac{a_n}{b_n}=\\frac{n+3}{\\sqrt{n^{3}+1}}\\cdot\\sqrt{n}=\\sqrt{\\frac{(n+3)^{2}\\,n}{n^{3}+1}}=\\sqrt{\\frac{n^{3}+6n^{2}+9n}{n^{3}+1}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\sqrt{1}=1,\\] finito y positivo."}, {"t": "Concluir con la serie p", "c": "\\(\\sum\\frac{1}{\\sqrt{n}}\\) es una serie \\(p\\) con \\(p=\\tfrac{1}{2}\\leq 1\\): diverge. Por lo tanto la serie <strong>diverge</strong>."}, {"t": "Camino alternativo: comparación directa", "c": "Para \\(n\\geq 1\\): \\(n^{3}+1\\leq 2n^{3}\\Rightarrow a_n\\geq\\dfrac{1}{\\sqrt{2}\\,\\sqrt{n}}\\), minorante divergente. También concluye."}]}, {"id": "n2d", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\sqrt[4]{\\frac{16n}{n^{5}+9}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\sqrt[4]{\\frac{16n}{n^{5}+9}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Mirar adentro de la raíz", "c": "Para \\(n\\) grande el 9 es despreciable frente a \\(n^{5}\\): \\[\\frac{16n}{n^{5}+9}\\ \\sim\\ \\frac{16n}{n^{5}}=\\frac{16}{n^{4}},\\] restando exponentes."}, {"t": "Sacar la raíz cuarta", "c": "\\[a_n\\sim\\sqrt[4]{\\frac{16}{n^{4}}}=\\frac{2}{n}.\\] Es una <strong>armónica camuflada</strong>."}, {"t": "Comparación por límite y conclusión", "c": "Con \\(b_n=\\dfrac{1}{n}\\), metemos el \\(n\\) adentro de la raíz cuarta como \\(n^{4}\\): \\[\\frac{a_n}{b_n}=\\sqrt[4]{\\frac{16n}{n^{5}+9}}\\cdot n=\\sqrt[4]{\\frac{16n\\cdot n^{4}}{n^{5}+9}}=\\sqrt[4]{\\frac{16n^{5}}{n^{5}+9}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\sqrt[4]{16}=2.\\] Como la armónica diverge, la serie <strong>diverge</strong>. Fijate que \\(\\lim a_n=0\\) y sin embargo diverge: el término tendiendo a 0 nunca alcanza para converger."}]}, {"id": "p1", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{5}{\\sqrt{n^{3}}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{5}{\\sqrt{n^{3}}}\\)", "opsB": null, "okB": [1, 4, 7], "resol": [{"t": "Destapar el camuflaje de la potencia", "c": "\\(\\sqrt{n^{3}}=n^{3/2}\\), así que \\[a_n=\\frac{5}{n^{3/2}}.\\]"}, {"t": "Reconocer la serie p", "c": "El término es exactamente \\(a_n=5\\cdot\\dfrac{1}{n^{\\frac{3}{2}}}\\): una <strong>serie p</strong> con \\(p=\\frac{3}{2}\\) (el coeficiente 5 no cambia el carácter)."}, {"t": "Clasificar", "c": "Como \\(p=\\frac{3}{2} > 1\\), la serie <strong>converge</strong>. También podés justificarlo comparando por límite con \\(\\tfrac{1}{n^{\\frac{3}{2}}}\\), o con el criterio de la integral."}]}, {"id": "p2", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{3}{\\sqrt[4]{n^{5}}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{3}{\\sqrt[4]{n^{5}}}\\)", "opsB": null, "okB": [1, 4, 7], "resol": [{"t": "Destapar el camuflaje de la potencia", "c": "\\(\\sqrt[4]{n^{5}}=n^{5/4}\\), así que \\[a_n=\\frac{3}{n^{5/4}}.\\]"}, {"t": "Reconocer la serie p", "c": "El término es exactamente \\(a_n=3\\cdot\\dfrac{1}{n^{\\frac{5}{4}}}\\): una <strong>serie p</strong> con \\(p=\\frac{5}{4}\\) (el coeficiente 3 no cambia el carácter)."}, {"t": "Clasificar", "c": "Como \\(p=\\frac{5}{4} > 1\\), la serie <strong>converge</strong>. También podés justificarlo comparando por límite con \\(\\tfrac{1}{n^{\\frac{5}{4}}}\\), o con el criterio de la integral."}]}, {"id": "p3", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2}{\\sqrt{n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2}{\\sqrt{n}}\\)", "opsB": null, "okB": [1, 4, 7], "resol": [{"t": "Destapar el camuflaje de la potencia", "c": "\\(\\sqrt{n}=n^{1/2}\\), así que \\[a_n=\\frac{2}{n^{1/2}}.\\]"}, {"t": "Reconocer la serie p", "c": "El término es exactamente \\(a_n=2\\cdot\\dfrac{1}{n^{\\frac{1}{2}}}\\): una <strong>serie p</strong> con \\(p=\\frac{1}{2}\\) (el coeficiente 2 no cambia el carácter)."}, {"t": "Clasificar", "c": "Como \\(p=\\frac{1}{2} \\leq 1\\), la serie <strong>diverge</strong>. También podés justificarlo comparando por límite con \\(\\tfrac{1}{n^{\\frac{1}{2}}}\\), o con el criterio de la integral."}]}, {"id": "i1", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=2}^{\\infty}\\frac{1}{n\\,(\\ln n)^{2}}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\frac{1}{n(\\ln n)^{2}}\\)", "opsB": null, "okB": [7], "resol": [{"t": "Por qué la comparación no alcanza", "c": "\\(\\dfrac{1}{n(\\ln n)^{2}}\\) es más chico que \\(\\tfrac{1}{n}\\) (que diverge) y más grande que \\(\\tfrac{1}{n^{p}}\\) con \\(p > 1\\) para \\(n\\) grande (que convergen): las comparaciones habituales quedan atrapadas en el medio y no deciden. Este es el terreno del criterio de la integral."}, {"t": "Plantear la integral impropia", "c": "\\(f(x)=\\dfrac{1}{x(\\ln x)^{2}}\\) es positiva y decreciente para \\(x\\geq 2\\). Con la sustitución \\(u=\\ln x\\), \\(du=\\tfrac{dx}{x}\\): \\[\\int_{2}^{+\\infty}\\frac{dx}{x(\\ln x)^{2}}=\\int_{\\ln 2}^{+\\infty}\\frac{du}{u^{2}}=\\left[-\\frac{1}{u}\\right]_{\\ln 2}^{+\\infty}=\\frac{1}{\\ln 2}.\\]"}, {"t": "Concluir", "c": "La integral impropia es finita \\(\\Rightarrow\\) la serie <strong>converge</strong>."}]}, {"id": "i2", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=2}^{\\infty}\\frac{1}{n\\,\\ln n}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\frac{1}{n\\ln n}\\)", "opsB": null, "okB": [7], "resol": [{"t": "Por qué la comparación no alcanza", "c": "\\(\\dfrac{1}{n\\ln n}\\) es más chico que \\(\\tfrac{1}{n}\\) (que diverge) y más grande que \\(\\tfrac{1}{n^{p}}\\) con \\(p > 1\\) para \\(n\\) grande (que convergen): las comparaciones habituales no deciden. Vamos a la integral."}, {"t": "Plantear la integral impropia", "c": "Con \\(u=\\ln x\\): \\[\\int_{2}^{+\\infty}\\frac{dx}{x\\ln x}=\\int_{\\ln 2}^{+\\infty}\\frac{du}{u}=\\Big[\\ln u\\Big]_{\\ln 2}^{+\\infty}=+\\infty.\\]"}, {"t": "Concluir", "c": "La integral impropia diverge \\(\\Rightarrow\\) la serie <strong>diverge</strong>. Compará con \\(\\sum\\frac{1}{n(\\ln n)^{2}}\\): un exponente en el logaritmo separa converger de divergir."}]}, {"id": "m1", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{2n+5}{n^{3}+4}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{2n+5}{n^{3}+4}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Detectar el comportamiento dominante", "c": "\\[a_n=\\frac{2n+5}{n^{3}+4}\\ \\sim\\ \\frac{2n}{n^{3}}=\\frac{2}{n^{2}}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{2}}\\), armamos el cociente: \\[\\frac{a_n}{b_n}=\\frac{2n+5}{n^{3}+4}\\cdot n^{2}=\\frac{2n^{3}+5n^{2}}{n^{3}+4}\\ \\xrightarrow[n\\to\\infty]{}\\ 2\\] (cociente de los coeficientes principales), finito y positivo."}, {"t": "Concluir", "c": "\\(\\sum\\frac{1}{n^{2}}\\) converge \\((p=2)\\Rightarrow\\) la serie <strong>converge</strong>. Directa también sirve: \\(2n+5\\leq 7n\\) y \\(n^{3}+4 > n^{3}\\) dan \\(a_n\\leq\\tfrac{7}{n^{2}}\\)."}]}, {"id": "m2", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{4+\\sqrt{n}}{n^{2}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{4+\\sqrt{n}}{n^{2}}\\)", "opsB": null, "okB": [3, 4, 7], "resol": [{"t": "Detectar el comportamiento dominante", "c": "Para \\(n\\) grande gana \\(\\sqrt{n}\\) sobre el 4: \\[a_n\\ \\sim\\ \\frac{\\sqrt{n}}{n^{2}}=\\frac{1}{n^{3/2}}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{3/2}}\\): \\[\\frac{a_n}{b_n}=\\frac{4+\\sqrt{n}}{n^{2}}\\cdot n^{3/2}=\\frac{4+\\sqrt{n}}{\\sqrt{n}}=\\frac{4}{\\sqrt{n}}+1\\ \\xrightarrow[n\\to\\infty]{}\\ 0+1=1,\\] repartiendo la fracción en dos."}, {"t": "Concluir", "c": "\\(p=\\tfrac{3}{2} > 1\\Rightarrow\\) la serie <strong>converge</strong>. Camino directo más limpio: repartí la fracción, \\(a_n=\\tfrac{4}{n^{2}}+\\tfrac{1}{n^{3/2}}\\), suma de dos series convergentes. La integral (potencias) también decide."}]}, {"id": "m5", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n+2}{n\\sqrt{n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n+2}{n\\sqrt{n}}\\)", "opsB": null, "okB": [3, 4, 7], "resol": [{"t": "Reescribir y detectar el dominante", "c": "\\(n\\sqrt{n}=n^{3/2}\\): \\[a_n=\\frac{n+2}{n^{3/2}}\\ \\sim\\ \\frac{n}{n^{3/2}}=\\frac{1}{\\sqrt{n}}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{\\sqrt{n}}\\): \\[\\frac{a_n}{b_n}=\\frac{n+2}{n^{3/2}}\\cdot\\sqrt{n}=\\frac{n+2}{n}=1+\\frac{2}{n}\\ \\xrightarrow[n\\to\\infty]{}\\ 1.\\]"}, {"t": "Concluir", "c": "\\(p=\\tfrac{1}{2}\\leq 1\\Rightarrow\\) la serie <strong>diverge</strong>. Directa: \\(n+2 > n\\Rightarrow a_n > \\tfrac{1}{\\sqrt{n}}\\), minorante divergente. La integral (potencias) también decide."}]}, {"id": "m6", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt{4n^{2}-n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt{4n^{2}-n}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Detectar el comportamiento dominante", "c": "\\(\\sqrt{4n^{2}-n}\\sim\\sqrt{4n^{2}}=2n\\): \\[a_n\\ \\sim\\ \\frac{1}{2n}.\\] Otra armónica escondida."}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n}\\), sacamos \\(n\\) afuera de la raíz (\\(\\sqrt{4n^{2}-n}=n\\sqrt{4-\\tfrac{1}{n}}\\)): \\[\\frac{a_n}{b_n}=\\frac{n}{\\sqrt{4n^{2}-n}}=\\frac{n}{n\\sqrt{4-\\tfrac{1}{n}}}=\\frac{1}{\\sqrt{4-\\tfrac{1}{n}}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{1}{\\sqrt{4}}=\\frac{1}{2},\\] finito y positivo."}, {"t": "Concluir", "c": "La armónica diverge \\(\\Rightarrow\\) la serie <strong>diverge</strong>. Directa: \\(4n^{2}-n\\leq 4n^{2}\\Rightarrow a_n\\geq\\tfrac{1}{2n}\\), minorante divergente."}]}, {"id": "m7", "nivel": 2, "sub": "comp", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{5n+1}{2n^{2}+3}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{5n+1}{2n^{2}+3}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Detectar el comportamiento dominante", "c": "\\[a_n\\ \\sim\\ \\frac{5n}{2n^{2}}=\\frac{5}{2n}.\\]"}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n}\\): \\[\\frac{a_n}{b_n}=\\frac{5n+1}{2n^{2}+3}\\cdot n=\\frac{5n^{2}+n}{2n^{2}+3}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{5}{2}\\] (cociente de los coeficientes principales), finito y positivo."}, {"t": "Concluir", "c": "La armónica diverge \\(\\Rightarrow\\) la serie <strong>diverge</strong>. Directa: para \\(n\\geq 1\\), \\(5n+1\\geq 5n\\) y \\(2n^{2}+3\\leq 5n^{2}\\), así que \\(a_n\\geq\\tfrac{1}{n}\\)."}]}, {"id": "m8", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\sqrt[3]{\\frac{n}{n^{5}+2}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\sqrt[3]{\\frac{n}{n^{5}+2}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Mirar adentro de la raíz", "c": "\\(\\dfrac{n}{n^{5}+2}\\sim\\dfrac{1}{n^{4}}\\), y \\(\\sqrt[3]{\\dfrac{1}{n^{4}}}=\\dfrac{1}{n^{4/3}}\\)."}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{4/3}}\\), metemos \\(n^{4/3}\\) adentro de la raíz cúbica como \\(n^{4}\\): \\[\\frac{a_n}{b_n}=\\sqrt[3]{\\frac{n}{n^{5}+2}}\\cdot n^{4/3}=\\sqrt[3]{\\frac{n\\cdot n^{4}}{n^{5}+2}}=\\sqrt[3]{\\frac{n^{5}}{n^{5}+2}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\sqrt[3]{1}=1.\\]"}, {"t": "Concluir", "c": "\\(p=\\tfrac{4}{3} > 1\\Rightarrow\\) la serie <strong>converge</strong>. Directa: \\(n^{5}+2 > n^{5}\\Rightarrow a_n &lt; \\tfrac{1}{n^{4/3}}\\)."}]}, {"id": "m9", "nivel": 2, "sub": "comp", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\sqrt{\\frac{9n+1}{n^{4}+n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\sqrt{\\frac{9n+1}{n^{4}+n}}\\)", "opsB": null, "okB": [3, 4], "resol": [{"t": "Mirar adentro de la raíz", "c": "\\(\\dfrac{9n+1}{n^{4}+n}\\sim\\dfrac{9}{n^{3}}\\), y \\(\\sqrt{\\dfrac{9}{n^{3}}}=\\dfrac{3}{n^{3/2}}\\)."}, {"t": "Comparación por límite", "c": "Con \\(b_n=\\dfrac{1}{n^{3/2}}\\), metemos \\(n^{3/2}\\) adentro como \\(n^{3}\\): \\[\\frac{a_n}{b_n}=\\sqrt{\\frac{9n+1}{n^{4}+n}}\\cdot n^{3/2}=\\sqrt{\\frac{(9n+1)\\,n^{3}}{n^{4}+n}}=\\sqrt{\\frac{9n^{4}+n^{3}}{n^{4}+n}}\\ \\xrightarrow[n\\to\\infty]{}\\ \\sqrt{9}=3,\\] finito y positivo."}, {"t": "Concluir", "c": "\\(p=\\tfrac{3}{2} > 1\\Rightarrow\\) la serie <strong>converge</strong>. Directa: \\(9n+1\\leq 10n\\) y \\(n^{4}+n > n^{4}\\) dan \\(a_n\\leq\\sqrt{10}/n^{3/2}\\)."}]}, {"id": "n3a", "nivel": 3, "sub": "coc", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(n!)^{2}}{(2n)!}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(n!)^{2}}{(2n)!}\\)", "opsB": null, "okB": [5], "resol": [{"t": "Armar el cociente de D’Alembert", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{\\big((n+1)!\\big)^{2}}{(2n+2)!}\\cdot\\frac{(2n)!}{(n!)^{2}}=\\frac{(n+1)^{2}}{(2n+2)(2n+1)},\\] usando \\((n+1)!=(n+1)\\,n!\\) y \\((2n+2)!=(2n+2)(2n+1)\\,(2n)!\\)."}, {"t": "Simplificar y tomar el límite", "c": "\\((2n+2)=2(n+1)\\), entonces \\[\\frac{a_{n+1}}{a_n}=\\frac{n+1}{2(2n+1)}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{1}{4}.\\]"}, {"t": "Concluir", "c": "\\(L=\\tfrac{1}{4} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por el criterio del cociente."}]}, {"id": "n3b", "nivel": 3, "sub": "coc", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(2n)!}{n!\\;4^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(2n)!}{n!\\,4^{n}}\\)", "opsB": null, "okB": [2, 5], "resol": [{"t": "Armar el cociente de D’Alembert", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{(2n+2)!}{(n+1)!\\,4^{\\,n+1}}\\cdot\\frac{n!\\,4^{\\,n}}{(2n)!}=\\frac{(2n+2)(2n+1)}{4(n+1)}.\\]"}, {"t": "Simplificar y tomar el límite", "c": "\\((2n+2)=2(n+1)\\): \\[\\frac{a_{n+1}}{a_n}=\\frac{2n+1}{2}\\ \\xrightarrow[n\\to\\infty]{}\\ +\\infty.\\]"}, {"t": "Concluir", "c": "\\(L=+\\infty > 1\\Rightarrow\\) la serie <strong>diverge</strong> por el criterio del cociente."}, {"t": "Camino alternativo: condición necesaria", "c": "Como el cociente \\(\\tfrac{2n+1}{2}\\geq\\tfrac{3}{2} > 1\\) desde \\(n=1\\), el término general crece: \\(a_n\\to+\\infty\\neq 0\\). La condición necesaria de convergencia también concluye la divergencia."}]}, {"id": "q1", "nivel": 3, "sub": "coc", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{5^{\\,n}}{n!}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{5^{n}}{n!}\\)", "opsB": null, "okB": [5], "resol": [{"t": "Armar el cociente", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{5^{\\,n+1}}{(n+1)!}\\cdot\\frac{n!}{5^{\\,n}}=\\frac{5}{n+1},\\] usando \\(5^{\\,n+1}=5\\cdot 5^{\\,n}\\) y \\((n+1)!=(n+1)\\,n!\\): el \\(n!\\) se cancela y de la potencia queda un 5 solo."}, {"t": "Tomar el límite", "c": "\\[L=\\lim_{n\\to\\infty}\\frac{5}{n+1}=0.\\] El factorial del denominador le gana a cualquier exponencial."}, {"t": "Concluir", "c": "\\(L=0 &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por el criterio del cociente."}]}, {"id": "q2", "nivel": 3, "sub": "coc", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n!}{3^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n!}{3^{n}}\\)", "opsB": null, "okB": [2, 5], "resol": [{"t": "Armar el cociente", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{(n+1)!}{3^{\\,n+1}}\\cdot\\frac{3^{\\,n}}{n!}=\\frac{n+1}{3},\\] usando \\((n+1)!=(n+1)\\,n!\\) y \\(3^{\\,n+1}=3\\cdot 3^{\\,n}\\)."}, {"t": "Tomar el límite", "c": "\\[L=\\lim_{n\\to\\infty}\\frac{n+1}{3}=+\\infty.\\] Acá gana el factorial, pero está en el numerador."}, {"t": "Concluir", "c": "\\(L=+\\infty > 1\\Rightarrow\\) la serie <strong>diverge</strong>. Además, como \\(a_n\\to+\\infty\\neq 0\\), la condición necesaria también concluye."}]}, {"id": "q3", "nivel": 3, "sub": "coc", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n^{2}}{2^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n^{2}}{2^{n}}\\)", "opsB": null, "okB": [5, 6], "resol": [{"t": "Armar el cociente", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^{2}}{2^{\\,n+1}}\\cdot\\frac{2^{\\,n}}{n^{2}}=\\frac{1}{2}\\left(\\frac{n+1}{n}\\right)^{\\!2}.\\]"}, {"t": "Tomar el límite", "c": "\\[\\frac{n+1}{n}=1+\\frac{1}{n}\\ \\xrightarrow[n\\to\\infty]{}\\ 1\\ \\Rightarrow\\ \\left(\\frac{n+1}{n}\\right)^{\\!2}\\to 1^{2}=1,\\] así que \\(L=\\tfrac{1}{2}\\cdot 1=\\tfrac{1}{2}\\)."}, {"t": "Concluir", "c": "\\(L=\\tfrac{1}{2} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>. La raíz de Cauchy también decide: \\(\\sqrt[n]{a_n}=\\tfrac{(\\sqrt[n]{n})^{2}}{2}\\to\\tfrac{1}{2}\\), usando \\(\\sqrt[n]{n}\\to 1\\)."}]}, {"id": "q4", "nivel": 3, "sub": "coc", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(2n)!}{(n!)^{2}\\,5^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(2n)!}{(n!)^{2}5^{n}}\\)", "opsB": null, "okB": [5], "resol": [{"t": "Armar el cociente de D’Alembert", "c": "Escribimos \\(a_{n+1}\\) (cambiando \\(n\\) por \\(n+1\\)) y dividimos: \\[\\frac{a_{n+1}}{a_n}=\\frac{(2n+2)!}{\\big((n+1)!\\big)^{2}\\,5^{\\,n+1}}\\cdot\\frac{(n!)^{2}\\,5^{\\,n}}{(2n)!}.\\]"}, {"t": "Cancelar factoriales y potencias", "c": "Usamos \\((2n+2)!=(2n+2)(2n+1)\\,(2n)!\\) y \\((n+1)!=(n+1)\\,n!\\); además \\(\\tfrac{5^{\\,n}}{5^{\\,n+1}}=\\tfrac{1}{5}\\): \\[\\frac{a_{n+1}}{a_n}=\\frac{(2n+2)(2n+1)}{(n+1)^{2}\\cdot 5}=\\frac{2(2n+1)}{5(n+1)}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{4}{5},\\] porque \\((2n+2)=2(n+1)\\) cancela un \\((n+1)\\) del denominador."}, {"t": "Concluir", "c": "\\(L=\\tfrac{4}{5} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por el cociente. Fijate lo fino del asunto: con \\(4^{n}\\) en lugar de \\(5^{n}\\) el límite daría 1 y el criterio no decidiría."}]}, {"id": "q5", "nivel": 3, "sub": "coc", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n^{\\,n}}{3^{\\,n}\\,n!}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n^{n}}{3^{n}\\,n!}\\)", "opsB": null, "okB": [5], "resol": [{"t": "Armar el cociente", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^{\\,n+1}}{3^{\\,n+1}(n+1)!}\\cdot\\frac{3^{\\,n}\\,n!}{n^{\\,n}}=\\frac{1}{3}\\cdot\\frac{(n+1)^{\\,n}}{n^{\\,n}}=\\frac{1}{3}\\left(1+\\frac{1}{n}\\right)^{\\!n},\\] usando \\((n+1)!=(n+1)\\,n!\\), que cancela una de las \\(n+1\\) potencias de \\((n+1)^{\\,n+1}\\), y \\(3^{\\,n+1}=3\\cdot 3^{\\,n}\\)."}, {"t": "Reconocer el límite famoso", "c": "Adentro apareció la sucesión que define a \\(e\\): \\(\\left(1+\\tfrac{1}{n}\\right)^{n}\\to e\\). Entonces \\[L=\\frac{e}{3}\\approx\\frac{2{,}718}{3}\\approx 0{,}91.\\]"}, {"t": "Concluir", "c": "\\(L=\\tfrac{e}{3} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por el cociente. La clave del ejercicio era reconocer a \\(e\\) en el medio del cálculo."}]}, {"id": "q6", "nivel": 3, "sub": "coc", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{n^{\\,n}}{2^{\\,n}\\,n!}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{n^{n}}{2^{n}\\,n!}\\)", "opsB": null, "okB": [5], "resol": [{"t": "Armar el cociente", "c": "\\[\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^{\\,n+1}}{2^{\\,n+1}(n+1)!}\\cdot\\frac{2^{\\,n}\\,n!}{n^{\\,n}}=\\frac{1}{2}\\cdot\\frac{(n+1)^{\\,n}}{n^{\\,n}}=\\frac{1}{2}\\left(1+\\frac{1}{n}\\right)^{\\!n},\\] usando \\((n+1)!=(n+1)\\,n!\\), que cancela una de las \\(n+1\\) potencias de \\((n+1)^{\\,n+1}\\)."}, {"t": "Reconocer el límite famoso", "c": "\\(\\left(1+\\tfrac{1}{n}\\right)^{n}\\to e\\), así que \\[L=\\frac{e}{2}\\approx 1{,}36.\\]"}, {"t": "Concluir", "c": "\\(L=\\tfrac{e}{2} > 1\\Rightarrow\\) la serie <strong>diverge</strong> por el cociente. El mismo esqueleto que la convergente, pero \\(e\\) queda del otro lado del 1: por eso había que conocer su valor, no alcanzaba con \"aparece e\"."}]}, {"id": "n3c", "nivel": 3, "sub": "raiz", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{2n+3}{3n+1}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{2n+3}{3n+1}\\right)^{n}\\)", "opsB": null, "okB": [6], "resol": [{"t": "Reconocer la forma y aplicar la raíz", "c": "Todo el término está elevado a la \\(n\\): forma ideal para Cauchy. \\[\\sqrt[n]{a_n}=\\frac{2n+3}{3n+1}.\\]"}, {"t": "Tomar el límite", "c": "\\[L=\\lim_{n\\to\\infty}\\frac{2n+3}{3n+1}=\\frac{2}{3}\\] (cociente de los coeficientes principales: dividí numerador y denominador por \\(n\\))."}, {"t": "Concluir", "c": "\\(L=\\tfrac{2}{3} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por el criterio de la raíz."}]}, {"id": "n3d", "nivel": 3, "sub": "raiz", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{3n+2}{2n+5}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{3n+2}{2n+5}\\right)^{n}\\)", "opsB": null, "okB": [2, 6], "resol": [{"t": "Aplicar la raíz de Cauchy", "c": "\\[\\sqrt[n]{a_n}=\\frac{3n+2}{2n+5}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{3}{2}\\] (cociente de los coeficientes principales)."}, {"t": "Concluir", "c": "\\(L=\\tfrac{3}{2} > 1\\Rightarrow\\) la serie <strong>diverge</strong> por el criterio de la raíz."}, {"t": "Camino alternativo: condición necesaria", "c": "La base tiende a \\(\\tfrac{3}{2} > 1\\), así que \\(a_n\\to+\\infty\\neq 0\\): la condición necesaria de convergencia también concluye."}]}, {"id": "r1", "nivel": 3, "sub": "raiz", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{3n+1}{4n+3}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{3n+1}{4n+3}\\right)^{n}\\)", "opsB": null, "okB": [6], "resol": [{"t": "Aplicar la raíz", "c": "\\[\\sqrt[n]{a_n}=\\frac{3n+1}{4n+3}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{3}{4}\\] (cociente de los coeficientes principales)."}, {"t": "Concluir", "c": "\\(L=\\tfrac{3}{4} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por Cauchy."}]}, {"id": "r2", "nivel": 3, "sub": "raiz", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{5n+2}{3n+7}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{5n+2}{3n+7}\\right)^{n}\\)", "opsB": null, "okB": [2, 6], "resol": [{"t": "Aplicar la raíz", "c": "\\[\\sqrt[n]{a_n}=\\frac{5n+2}{3n+7}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{5}{3}\\] (cociente de los coeficientes principales)."}, {"t": "Concluir", "c": "\\(L=\\tfrac{5}{3} > 1\\Rightarrow\\) la serie <strong>diverge</strong>. Como la base tiende a un número mayor que 1, \\(a_n\\to+\\infty\\): la condición necesaria también concluye."}]}, {"id": "r3", "nivel": 3, "sub": "raiz", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{2}{n}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{2}{n}\\right)^{n}\\)", "opsB": null, "okB": [6], "resol": [{"t": "Aplicar la raíz", "c": "\\[\\sqrt[n]{a_n}=\\frac{2}{n}\\ \\xrightarrow[n\\to\\infty]{}\\ 0.\\]"}, {"t": "Concluir", "c": "\\(L=0 &lt; 1\\Rightarrow\\) la serie <strong>converge</strong>, y de forma brutal: desde \\(n=3\\) cada término es menor que \\(\\left(\\tfrac{2}{3}\\right)^{n}\\)."}]}, {"id": "r4", "nivel": 3, "sub": "raiz", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{2n+1}{n+2}\\right)^{\\!2n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{2n+1}{n+2}\\right)^{2n}\\)", "opsB": null, "okB": [2, 6], "resol": [{"t": "Aplicar la raíz con exponente 2n", "c": "\\[\\sqrt[n]{a_n}=\\left(\\frac{2n+1}{n+2}\\right)^{\\!2}\\ \\xrightarrow[n\\to\\infty]{}\\ 2^{2}=4,\\] porque la base \\(\\tfrac{2n+1}{n+2}\\to 2\\) (cociente de coeficientes principales). Ojo con el exponente: al sacar la raíz \\(n\\)-ésima de una potencia \\(2n\\), queda el cuadrado."}, {"t": "Concluir", "c": "\\(L=4 > 1\\Rightarrow\\) la serie <strong>diverge</strong>. También por condición necesaria: \\(a_n\\to+\\infty\\)."}]}, {"id": "r5", "nivel": 3, "sub": "raiz", "okA": "C", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{n}{n+1}\\right)^{\\!n^{2}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{n}{n+1}\\right)^{n^{2}}\\)", "opsB": null, "okB": [6], "resol": [{"t": "Aplicar la raíz con exponente n²", "c": "\\[\\sqrt[n]{a_n}=\\left(\\frac{n}{n+1}\\right)^{\\!n}=\\frac{1}{\\left(\\frac{n+1}{n}\\right)^{\\!n}}=\\frac{1}{\\left(1+\\frac{1}{n}\\right)^{\\!n}}.\\]"}, {"t": "Reconocer el límite famoso", "c": "El denominador tiende a \\(e\\), así que \\[L=\\frac{1}{e}\\approx 0{,}37.\\]"}, {"t": "Concluir", "c": "\\(L=\\tfrac{1}{e} &lt; 1\\Rightarrow\\) la serie <strong>converge</strong> por Cauchy. Otro ejercicio donde \\(e\\) aparece en el medio del cálculo."}]}, {"id": "r6", "nivel": 3, "sub": "raiz", "okA": "D", "tipoB": "crit", "pregB": "¿Qué criterio decide el comportamiento de esta serie?", "enun": "\\[\\sum_{n=1}^{\\infty}\\left(\\frac{2n+1}{n}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\left(\\frac{2n+1}{n}\\right)^{n}\\)", "opsB": null, "okB": [2, 6], "resol": [{"t": "Aplicar la raíz", "c": "\\[\\sqrt[n]{a_n}=\\frac{2n+1}{n}=2+\\frac{1}{n}\\ \\xrightarrow[n\\to\\infty]{}\\ 2.\\]"}, {"t": "Concluir", "c": "\\(L=2 > 1\\Rightarrow\\) la serie <strong>diverge</strong>. La base supera 2 siempre, así que \\(a_n > 2^{n}\\to+\\infty\\): condición necesaria también."}]}, {"id": "a1", "nivel": 4, "sub": "alt_abs", "okA": "A", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{n^{2}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{n^{2}}\\)", "opsB": ["La serie de valores absolutos \\(\\sum|a_n|\\) converge (es una serie \\(p\\) con \\(p=2\\)), así que la serie converge <strong>absolutamente</strong>.", "Leibniz: \\(b_n\\) decrece hacia 0, y \\(\\sum|a_n|\\) diverge: la convergencia es condicional.", "El término general no tiende a 0, así que la serie diverge por condición necesaria.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge."], "okB": [0], "resol": [{"t": "Estudiar la serie de valores absolutos", "c": "\\(|a_n|=\\dfrac{1}{n^{2}}\\): es una serie \\(p\\) con \\(p=2 > 1\\), así que \\(\\sum|a_n|\\) <strong>converge</strong>."}, {"t": "Concluir", "c": "Si la serie de valores absolutos converge, la serie converge <strong>absolutamente</strong> (y en particular converge). No hace falta Leibniz: la convergencia absoluta es la conclusión más fuerte."}]}, {"id": "a2", "nivel": 4, "sub": "alt_abs", "okA": "A", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{3^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{3^{n}}\\)", "opsB": ["La serie de valores absolutos \\(\\sum|a_n|\\) converge (es geométrica de razón \\(\\tfrac{1}{3}\\)), así que la serie converge <strong>absolutamente</strong>.", "Leibniz: \\(b_n\\) decrece hacia 0, y \\(\\sum|a_n|\\) diverge: la convergencia es condicional.", "El término general no tiende a 0, así que la serie diverge por condición necesaria.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge."], "okB": [0], "resol": [{"t": "Estudiar la serie de valores absolutos", "c": "\\(|a_n|=\\left(\\tfrac{1}{3}\\right)^{n}\\): geométrica de razón \\(\\tfrac{1}{3} &lt; 1\\), converge."}, {"t": "Concluir", "c": "\\(\\sum|a_n|\\) converge \\(\\Rightarrow\\) convergencia <strong>absoluta</strong>. De hecho es una geométrica de razón \\(r=-\\tfrac{1}{3}\\), como las que viste en la SPA de Series I."}]}, {"id": "a3", "nivel": 4, "sub": "alt_abs", "okA": "A", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n}\\,\\frac{n}{2^{\\,n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n}\\frac{n}{2^{n}}\\)", "opsB": ["La serie de valores absolutos \\(\\sum|a_n|\\) converge (por el criterio del cociente, \\(L=\\tfrac{1}{2}\\)), así que la serie converge <strong>absolutamente</strong>.", "Leibniz: \\(b_n\\) decrece hacia 0, y \\(\\sum|a_n|\\) diverge: la convergencia es condicional.", "El término general no tiende a 0, así que la serie diverge por condición necesaria.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge."], "okB": [0], "resol": [{"t": "Estudiar la serie de valores absolutos", "c": "\\(|a_n|=\\dfrac{n}{2^{n}}\\). Con el cociente: \\[\\frac{|a_{n+1}|}{|a_n|}=\\frac{n+1}{2^{\\,n+1}}\\cdot\\frac{2^{\\,n}}{n}=\\frac{n+1}{2n}\\ \\to\\ \\frac{1}{2} &lt; 1,\\] así que \\(\\sum|a_n|\\) converge."}, {"t": "Concluir", "c": "\\(\\sum|a_n|\\) converge \\(\\Rightarrow\\) la serie converge <strong>absolutamente</strong>. Los criterios de la actividad (cociente, raíz...) se aplican a \\(|a_n|\\) cuando hay signos alternados."}]}, {"id": "a4", "nivel": 4, "sub": "alt_abs", "okA": "A", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{n^{2}+4}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{n^{2}+4}\\)", "opsB": ["La serie de valores absolutos \\(\\sum|a_n|\\) converge (por comparación con \\(\\tfrac{1}{n^{2}}\\)), así que la serie converge <strong>absolutamente</strong>.", "Leibniz: \\(b_n\\) decrece hacia 0, y \\(\\sum|a_n|\\) diverge: la convergencia es condicional.", "El término general no tiende a 0, así que la serie diverge por condición necesaria.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge."], "okB": [0], "resol": [{"t": "Estudiar la serie de valores absolutos", "c": "\\(|a_n|=\\dfrac{1}{n^{2}+4} &lt; \\dfrac{1}{n^{2}}\\): por comparación directa con la serie \\(p=2\\), \\(\\sum|a_n|\\) converge."}, {"t": "Concluir", "c": "Convergencia <strong>absoluta</strong>."}]}, {"id": "a5", "nivel": 4, "sub": "alt_abs", "okA": "A", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n\\sqrt{n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n\\sqrt{n}}\\)", "opsB": ["La serie de valores absolutos \\(\\sum|a_n|\\) converge (es una serie \\(p\\) con \\(p=\\tfrac{3}{2}\\)), así que la serie converge <strong>absolutamente</strong>.", "Leibniz: \\(b_n\\) decrece hacia 0, y \\(\\sum|a_n|\\) diverge: la convergencia es condicional.", "El término general no tiende a 0, así que la serie diverge por condición necesaria.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge."], "okB": [0], "resol": [{"t": "Estudiar la serie de valores absolutos", "c": "\\(n\\sqrt{n}=n^{3/2}\\), así que \\(|a_n|=\\dfrac{1}{n^{3/2}}\\): serie \\(p\\) con \\(p=\\tfrac{3}{2} > 1\\), converge."}, {"t": "Concluir", "c": "Convergencia <strong>absoluta</strong>."}]}, {"id": "k1", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (es la armónica) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "\\(\\sum|a_n|=\\sum\\dfrac{1}{n}\\) es la <strong>armónica</strong>: diverge. Así que absoluta no es."}, {"t": "Paso 2: Leibniz", "c": "\\(b_n=\\dfrac{1}{n}\\) es decreciente y \\(\\lim b_n=0\\): por el criterio de Leibniz, la serie alternada <strong>converge</strong>."}, {"t": "Concluir", "c": "Converge, pero no absolutamente: convergencia <strong>condicional</strong>. Es la armónica alternada, el ejemplo insignia de la Series III."}]}, {"id": "k2", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{\\sqrt{n}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{\\sqrt{n}}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (es \\(p\\) con \\(p=\\tfrac{1}{2}\\)) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "\\(\\sum\\dfrac{1}{\\sqrt{n}}\\) es una serie \\(p\\) con \\(p=\\tfrac{1}{2}\\leq 1\\): diverge."}, {"t": "Paso 2: Leibniz", "c": "\\(b_n=\\dfrac{1}{\\sqrt{n}}\\) decrece hacia 0: la alternada converge."}, {"t": "Concluir", "c": "Convergencia <strong>condicional</strong>."}]}, {"id": "k3", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{2n+1}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{2n+1}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (se compara con la armónica) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "\\(\\dfrac{1}{2n+1}\\) se comporta como \\(\\dfrac{1}{2n}\\). Comparamos por límite con la armónica \\(b_n=\\tfrac{1}{n}\\): \\[\\frac{|a_n|}{b_n}=\\frac{n}{2n+1}\\ \\xrightarrow[n\\to\\infty]{}\\ \\frac{1}{2},\\] finito y positivo: \\(\\sum|a_n|\\) diverge junto con la armónica."}, {"t": "Paso 2: Leibniz", "c": "\\(b_n=\\dfrac{1}{2n+1}\\) decrece hacia 0: la alternada converge."}, {"t": "Concluir", "c": "Convergencia <strong>condicional</strong>."}]}, {"id": "k4", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n+5}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n+5}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (es la armónica desplazada) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "\\(\\sum\\dfrac{1}{n+5}\\) es la armónica corrida cinco lugares: diverge (sacarle finitos términos a una divergente no la salva)."}, {"t": "Paso 2: Leibniz", "c": "\\(b_n=\\dfrac{1}{n+5}\\) decrece hacia 0: converge por Leibniz."}, {"t": "Concluir", "c": "Convergencia <strong>condicional</strong>."}]}, {"id": "k5", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=2}^{\\infty}\\frac{(-1)^{n}}{\\ln n}\\]", "enunInf": "\\(\\sum_{n=2}^{\\infty}\\frac{(-1)^{n}}{\\ln n}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (porque \\(\\tfrac{1}{\\ln n} > \\tfrac{1}{n}\\)) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "Para \\(n\\geq 2\\), \\(\\ln n &lt; n\\), así que \\(\\dfrac{1}{\\ln n} > \\dfrac{1}{n}\\): por comparación directa con la armónica, \\(\\sum|a_n|\\) diverge."}, {"t": "Paso 2: Leibniz", "c": "\\(b_n=\\dfrac{1}{\\ln n}\\) decrece (el logaritmo crece) y tiende a 0: converge por Leibniz."}, {"t": "Concluir", "c": "Convergencia <strong>condicional</strong>. Fijate lo lento: \\(\\tfrac{1}{\\ln n}\\) baja a 0 lentísimo, y aun así Leibniz la hace converger gracias a la alternancia."}]}, {"id": "k6", "nivel": 4, "sub": "alt_cond", "okA": "K", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n}\\,\\frac{\\sqrt{n}}{n+1}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n}\\frac{\\sqrt{n}}{n+1}\\)", "opsB": ["\\(\\sum|a_n|\\) converge, así que la serie converge absolutamente.", "Leibniz: \\(b_n\\) decrece hacia 0 \\(\\Rightarrow\\) la alternada converge; y \\(\\sum|a_n|\\) diverge (se compara con \\(p=\\tfrac{1}{2}\\)) \\(\\Rightarrow\\) no es absoluta: convergencia <strong>condicional</strong>.", "Como \\(\\sum|a_n|\\) diverge, la serie alternada también diverge.", "Como \\(\\lim b_n=0\\), la serie converge absolutamente por condición necesaria."], "okB": [1], "resol": [{"t": "Paso 1: ¿converge absolutamente?", "c": "\\(\\dfrac{\\sqrt{n}}{n+1}\\sim\\dfrac{1}{\\sqrt{n}}\\). Comparamos por límite con \\(b_n=\\tfrac{1}{\\sqrt{n}}\\): \\[\\frac{|a_n|}{b_n}=\\frac{\\sqrt{n}}{n+1}\\cdot\\sqrt{n}=\\frac{n}{n+1}\\ \\xrightarrow[n\\to\\infty]{}\\ 1:\\] \\(\\sum|a_n|\\) diverge junto con la serie \\(p=\\tfrac{1}{2}\\)."}, {"t": "Paso 2: Leibniz (con cuidado en la monotonía)", "c": "\\(b_n=\\dfrac{\\sqrt{n}}{n+1}\\to 0\\). ¿Decrece? Comparando \\(b_n\\) con \\(b_{n+1}\\) (o mirando \\(f(x)=\\tfrac{\\sqrt{x}}{x+1}\\), que decrece para \\(x\\geq 1\\)): sí, desde \\(n=1\\). Converge por Leibniz."}, {"t": "Concluir", "c": "Convergencia <strong>condicional</strong>. Acá la monotonía había que verificarla: no siempre es obvia."}]}, {"id": "d1", "nivel": 4, "sub": "alt_div", "okA": "D", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n}\\,\\frac{n}{n+1}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n}\\frac{n}{n+1}\\)", "opsB": ["Leibniz: la serie es alternada, por lo tanto converge.", "Toda serie alternada converge al menos condicionalmente.", "El término general no tiende a 0 (\\(b_n\\to 1\\)): la serie <strong>diverge</strong> por la condición necesaria de convergencia.", "\\(\\sum|a_n|\\) diverge, así que la serie diverge."], "okB": [2], "resol": [{"t": "Chequear la condición necesaria antes que nada", "c": "\\(|a_n|=\\dfrac{n}{n+1}\\to 1\\neq 0\\). El término general no tiende a 0."}, {"t": "Concluir", "c": "La serie <strong>diverge</strong> por la condición necesaria. Leibniz ni siquiera se puede aplicar: exige \\(b_n\\to 0\\), y acá no pasa. \"Ser alternada\" no regala la convergencia."}]}, {"id": "d2", "nivel": 4, "sub": "alt_div", "okA": "D", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n+1}\\,\\frac{2n+1}{3n+2}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{2n+1}{3n+2}\\)", "opsB": ["Leibniz: la serie es alternada, por lo tanto converge.", "Toda serie alternada converge al menos condicionalmente.", "El término general no tiende a 0 (\\(b_n\\to\\tfrac{2}{3}\\)): la serie <strong>diverge</strong> por la condición necesaria de convergencia.", "\\(\\sum|a_n|\\) diverge, así que la serie diverge."], "okB": [2], "resol": [{"t": "Chequear la condición necesaria", "c": "\\(b_n=\\dfrac{2n+1}{3n+2}\\to\\dfrac{2}{3}\\neq 0\\) (cociente de los coeficientes principales)."}, {"t": "Concluir", "c": "Los términos oscilan acercándose a \\(\\pm\\tfrac{2}{3}\\): las sumas parciales rebotan sin estabilizarse. La serie <strong>diverge</strong>."}]}, {"id": "d3", "nivel": 4, "sub": "alt_div", "okA": "D", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n}\\,\\frac{3^{\\,n}+1}{3^{\\,n}+5}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n}\\frac{3^{n}+1}{3^{n}+5}\\)", "opsB": ["Leibniz: la serie es alternada, por lo tanto converge.", "Toda serie alternada converge al menos condicionalmente.", "El término general no tiende a 0 (\\(b_n\\to 1\\)): la serie <strong>diverge</strong> por la condición necesaria de convergencia.", "\\(\\sum|a_n|\\) diverge, así que la serie diverge."], "okB": [2], "resol": [{"t": "Chequear la condición necesaria", "c": "Dividiendo por \\(3^{n}\\): \\(b_n=\\dfrac{1+3^{-n}}{1+5\\cdot 3^{-n}}\\to 1\\neq 0\\)."}, {"t": "Concluir", "c": "La serie <strong>diverge</strong> por la condición necesaria."}]}, {"id": "d4", "nivel": 4, "sub": "alt_div", "okA": "D", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n}\\,\\frac{n}{\\sqrt{n^{2}+1}}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n}\\frac{n}{\\sqrt{n^{2}+1}}\\)", "opsB": ["Leibniz: la serie es alternada, por lo tanto converge.", "Toda serie alternada converge al menos condicionalmente.", "El término general no tiende a 0 (\\(b_n\\to 1\\)): la serie <strong>diverge</strong> por la condición necesaria de convergencia.", "\\(\\sum|a_n|\\) diverge, así que la serie diverge."], "okB": [2], "resol": [{"t": "Chequear la condición necesaria", "c": "Sacamos \\(n\\) de la raíz: \\(\\sqrt{n^{2}+1}=n\\sqrt{1+\\tfrac{1}{n^{2}}}\\), entonces \\[b_n=\\frac{n}{n\\sqrt{1+\\tfrac{1}{n^{2}}}}=\\frac{1}{\\sqrt{1+\\tfrac{1}{n^{2}}}}\\ \\xrightarrow[n\\to\\infty]{}\\ 1\\neq 0.\\]"}, {"t": "Concluir", "c": "La serie <strong>diverge</strong>. El camuflaje de la raíz no cambia el veredicto: el término no baja a 0."}]}, {"id": "d5", "nivel": 4, "sub": "alt_div", "okA": "D", "tipoB": "just", "pregB": "¿Cuál es la justificación correcta?", "enun": "\\[\\sum_{n=1}^{\\infty}(-1)^{n+1}\\left(1+\\frac{1}{n}\\right)^{\\!n}\\]", "enunInf": "\\(\\sum_{n=1}^{\\infty}(-1)^{n+1}\\left(1+\\frac{1}{n}\\right)^{n}\\)", "opsB": ["Leibniz: la serie es alternada, por lo tanto converge.", "Toda serie alternada converge al menos condicionalmente.", "El término general no tiende a 0 (\\(b_n\\to e\\)): la serie <strong>diverge</strong> por la condición necesaria de convergencia.", "\\(\\sum|a_n|\\) diverge, así que la serie diverge."], "okB": [2], "resol": [{"t": "Reconocer el límite famoso", "c": "\\(b_n=\\left(1+\\tfrac{1}{n}\\right)^{n}\\to e\\approx 2{,}718\\neq 0\\)."}, {"t": "Concluir", "c": "La serie <strong>diverge</strong>: los términos saltan entre valores cercanos a \\(+e\\) y \\(-e\\). Alternar los signos no la salva: el término no tiende a 0, y esa condición es innegociable también para las alternadas."}]}];
+
+/* ================= ESTADO ================= */
+var STATE={alumno:'',division:'',inicio:null,fin:null,orden:[],resp:{}};
+function save(){try{localStorage.setItem(CLAVE,JSON.stringify(STATE));}catch(e){}}
+function load(){try{var s=localStorage.getItem(CLAVE);if(s){var o=JSON.parse(s);if(o&&o.resp){STATE=o;return true;}}}catch(e){}return false;}
+function borrar(){try{localStorage.removeItem(CLAVE);}catch(e){}}
+
+function $(id){return document.getElementById(id);}
+function porId(id){for(var i=0;i<BANCO.length;i++){if(BANCO[i].id===id)return BANCO[i];}return null;}
+
+/* ================= NAVEGACIÓN ================= */
+function ir(y){
+  document.documentElement.scrollTop=y;
+  document.body.scrollTop=y;
+  window.scrollTo(0,y);
+}
+function irPortada(){
+  var enCurso=STATE&&Array.isArray(STATE.orden)&&STATE.orden.length>0;
+  if(enCurso){$('formInicio').classList.add('oculto-suave');$('bloqueContinuar').classList.remove('oculto-suave');}
+  else{$('formInicio').classList.remove('oculto-suave');$('bloqueContinuar').classList.add('oculto-suave');}
+  mostrarVista('vPortada');
+}
+function mostrarVista(id){
+  if($('btnInicio')){if(id==='vPortada'){$('btnInicio').classList.add('oculto-suave');}else{$('btnInicio').classList.remove('oculto-suave');}}
+  var vs=['vPortada','vActividad','vResultados'];
+  for(var i=0;i<vs.length;i++){
+    var el=$(vs[i]);
+    if(vs[i]===id){el.classList.remove('oculta');}else{el.classList.add('oculta');}
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ir(0);});});
+}
+function kat(el){
+  if(window.renderMathInElement){
+    window.renderMathInElement(el,{delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],throwOnError:false});
+  }
+}
+
+/* ================= SORTEO ================= */
+function mezclar(a){
+  var arr=a.slice();
+  for(var i=arr.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=arr[i];arr[i]=arr[j];arr[j]=t;
+  }
+  return arr;
+}
+/* Cupos por sub-tipo dentro de cada nivel: garantizan que toda combinación
+   sorteada evalúe las mismas competencias (p. ej., siempre 1 de condición
+   necesaria en el nivel 1 y 2+2 de cociente/raíz en el nivel 3). */
+var CUPOS={1:[['geo',3],['cn',1]],2:[['comp',4]],3:[['coc',2],['raiz',2]],4:[['alt_abs',1],['alt_cond',1],['alt_div',1],['*',1]]};
+function sortear(){
+  var orden=[];
+  for(var niv=1;niv<=4;niv++){
+    var delNivel=[];
+    var cupos=CUPOS[niv];
+    for(var c=0;c<cupos.length;c++){
+      var sub=cupos[c][0],k=cupos[c][1];
+      var cand=[];
+      for(var i=0;i<BANCO.length;i++){
+        var b=BANCO[i];
+        if(b.nivel!==niv)continue;
+        if(delNivel.indexOf(b.id)!==-1)continue;
+        if(sub==='*'||b.sub===sub)cand.push(b.id);
+      }
+      delNivel=delNivel.concat(mezclar(cand).slice(0,k));
+    }
+    orden=orden.concat(mezclar(delNivel));
+  }
+  return orden;
+}
+
+/* ================= RENDER ================= */
+var NOMBRES_NIVEL={1:'Nivel 1 · Geométricas y condición necesaria',2:'Nivel 2 · Comparación e integral',3:'Nivel 3 · Cociente y raíz',4:'Nivel 4 · Series alternadas'};
+function render(){
+  var cont=$('listaEj');
+  var html='';
+  var num=0;var nivelPrevio=0;
+  for(var i=0;i<STATE.orden.length;i++){
+    var e=porId(STATE.orden[i]);if(!e)continue;
+    num++;
+    if(e.nivel!==nivelPrevio){
+      nivelPrevio=e.nivel;
+      html+='<h2 class="nivel-titulo n'+e.nivel+'"><span class="nivel-chip">'+NOMBRES_NIVEL[e.nivel]+'</span></h2>';
+    }
+    var ops=e.opsB||CRITERIOS;
+    var opsHtml='';
+    for(var k=0;k<ops.length;k++){
+      opsHtml+='<button type="button" class="opc" data-tipo="b" data-idx="'+k+'">'+ops[k]+'</button>';
+    }
+    var pregA, botsA;
+    if(e.tipoB==='just'){
+      pregA='¿Cómo se comporta la serie?';
+      botsA='<button type="button" class="opc" data-tipo="a" data-val="A">Converge absolutamente</button>'
+        +'<button type="button" class="opc" data-tipo="a" data-val="K">Converge condicionalmente</button>'
+        +'<button type="button" class="opc" data-tipo="a" data-val="D">Diverge</button>';
+    }else{
+      pregA='¿La serie converge o diverge?';
+      botsA='<button type="button" class="opc" data-tipo="a" data-val="C">Converge</button>'
+        +'<button type="button" class="opc" data-tipo="a" data-val="D">Diverge</button>';
+    }
+    html+='<article class="ej n'+e.nivel+'" id="ej-'+e.id+'" data-id="'+e.id+'">'
+      +'<div class="ej-cab"><span class="ej-num">Ejercicio '+num+'</span><span class="ej-pts" id="pts-'+e.id+'">6 puntos (3 + 3)</span></div>'
+      +'<div class="enun">'+e.enun+'</div>'
+      +'<p class="pregunta">1) '+pregA+' <span style="color:#6d675c;font-weight:500">(3 pts)</span></p>'
+      +'<div class="opcAB">'+botsA+'</div>'
+      +'<p class="pregunta">2) '+e.pregB+' <span style="color:#6d675c;font-weight:500">(3 pts)</span></p>'
+      +'<div class="opcB">'+opsHtml+'</div>'
+      +'<div class="fila-conf"><button type="button" class="btn btn-azul btn-conf" disabled>Confirmar respuesta</button>'
+      +'<span style="font-size:.85rem;color:#6d675c">Un solo intento: revisá antes de confirmar.</span></div>'
+      +'<div class="zona-fb"></div>'
+      +'</article>';
+  }
+  cont.innerHTML=html;
+  kat(cont);
+}
+
+/* ================= INTERACCIÓN ================= */
+var pend={}; /* selecciones no confirmadas: pend[id]={a:'C',b:2} */
+function clickLista(ev){
+  var opc=ev.target.closest('.opc');
+  var conf=ev.target.closest('.btn-conf');
+  var btnResol=ev.target.closest('.btn-resol');
+  var btnPaso=ev.target.closest('.paso>button');
+  var tarj=ev.target.closest('.ej');
+  if(btnPaso){btnPaso.parentElement.classList.toggle('abierto');return;}
+  if(!tarj)return;
+  var id=tarj.getAttribute('data-id');
+  if(btnResol){
+    var r=tarj.querySelector('.resol');
+    if(r){r.classList.toggle('oculto-suave');}
+    return;
+  }
+  var yaConf=STATE.resp[id]&&STATE.resp[id].conf;
+  if(opc&&!yaConf){
+    if(!pend[id])pend[id]={a:null,b:null};
+    var tipo=opc.getAttribute('data-tipo');
+    var grupo=tipo==='a'?tarj.querySelectorAll('.opc[data-tipo="a"]'):tarj.querySelectorAll('.opc[data-tipo="b"]');
+    for(var i=0;i<grupo.length;i++)grupo[i].classList.remove('sel');
+    opc.classList.add('sel');
+    if(tipo==='a'){pend[id].a=opc.getAttribute('data-val');}
+    else{pend[id].b=parseInt(opc.getAttribute('data-idx'),10);}
+    var listo=pend[id].a!==null&&pend[id].b!==null;
+    tarj.querySelector('.btn-conf').disabled=!listo;
+    return;
+  }
+  if(conf&&!yaConf&&pend[id]&&pend[id].a!==null&&pend[id].b!==null){
+    STATE.resp[id]={a:pend[id].a,b:pend[id].b,conf:true};
+    if(todasConfirmadas()&&!STATE.fin){STATE.fin=Date.now();}
+    save();
+    pintarConfirmado(tarj,id);
+    actualizarProgreso();
+  }
+}
+function todasConfirmadas(){
+  for(var i=0;i<STATE.orden.length;i++){
+    var r=STATE.resp[STATE.orden[i]];
+    if(!r||!r.conf)return false;
+  }
+  return true;
+}
+function evaluar(id){
+  var e=porId(id);var r=STATE.resp[id];
+  var okA=r.a===e.okA;
+  var okB=e.okB.indexOf(r.b)!==-1;
+  return {okA:okA,okB:okB,pts:(okA?3:0)+(okB?3:0)};
+}
+function pintarConfirmado(tarj,id){
+  var e=porId(id);var r=STATE.resp[id];var ev=evaluar(id);
+  tarj.classList.add('congelado');
+  var opcs=tarj.querySelectorAll('.opc');
+  for(var i=0;i<opcs.length;i++){
+    var o=opcs[i];var tipo=o.getAttribute('data-tipo');
+    var esSel=(tipo==='a'&&o.getAttribute('data-val')===r.a)||(tipo==='b'&&parseInt(o.getAttribute('data-idx'),10)===r.b);
+    if(esSel){
+      o.classList.add('sel');
+      var bien=(tipo==='a')?ev.okA:ev.okB;
+      o.classList.add(bien?'ok-marca':'mal-marca');
+    }
+  }
+  var fila=tarj.querySelector('.fila-conf');
+  if(fila)fila.classList.add('oculto-suave');
+  var zona=tarj.querySelector('.zona-fb');
+  var clase=ev.pts===6?'ok':(ev.pts===3?'parcial':'mal');
+  var msj='';
+  if(ev.pts===6){msj='<strong>¡Las dos respuestas correctas!</strong> Sumaste 6 puntos.';}
+  else if(ev.pts===3){msj='<strong>Una de las dos es correcta.</strong> Sumaste 3 puntos. Mirá la resolución para ver dónde estuvo el error.';}
+  else{msj='<strong>Las dos respuestas son incorrectas.</strong> No te quedes con la duda: abrí la resolución paso a paso.';}
+  var pasosHtml='';
+  for(var k=0;k<e.resol.length;k++){
+    pasosHtml+='<div class="paso"><button type="button"><span>Paso '+(k+1)+': '+e.resol[k].t+'</span><span class="flecha">\u25B6</span></button><div class="cuerpo"><div>'+e.resol[k].c+'</div></div></div>';
+  }
+  zona.innerHTML='<div class="fb '+clase+'">'+msj+'</div>'
+    +'<button type="button" class="btn-resol">Ver resolución ('+e.resol.length+' pasos)</button>'
+    +'<div class="resol oculto-suave">'+pasosHtml+'</div>';
+  kat(zona);
+  $('pts-'+id).textContent=ev.pts+' / 6 pts';
+  if(todasConfirmadas()){$('btnVerResultados').classList.remove('oculto-suave');}
+}
+function restoreMarks(){
+  for(var i=0;i<STATE.orden.length;i++){
+    var id=STATE.orden[i];
+    var r=STATE.resp[id];
+    if(r&&r.conf){
+      var tarj=$('ej-'+id);
+      if(tarj)pintarConfirmado(tarj,id);
+    }
+  }
+  actualizarProgreso();
+}
+
+/* ================= PUNTAJE ================= */
+function puntajes(){
+  var total=0;var porNivel={1:0,2:0,3:0,4:0};var confs=0;
+  for(var i=0;i<STATE.orden.length;i++){
+    var id=STATE.orden[i];var r=STATE.resp[id];
+    if(r&&r.conf){
+      confs++;
+      var ev=evaluar(id);
+      total+=ev.pts;
+      porNivel[porId(id).nivel]+=ev.pts;
+    }
+  }
+  var completo=confs===STATE.orden.length&&STATE.orden.length>0;
+  if(completo)total+=4;
+  return {total:total,porNivel:porNivel,confs:confs,completo:completo};
+}
+function actualizarProgreso(){
+  var p=puntajes();
+  $('progresoTop').textContent=STATE.orden.length?('Ejercicios: '+p.confs+' / '+STATE.orden.length+' · Puntos: '+p.total):'';
+}
+
+/* ================= RESULTADOS E INFORME ================= */
+function fmtFecha(ms){
+  if(!ms)return '\u2014';
+  var d=new Date(ms);
+  function p2(x){return (x<10?'0':'')+x;}
+  return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
+}
+function fmtDuracion(){
+  if(!STATE.inicio||!STATE.fin)return '\u2014';
+  var min=Math.round((STATE.fin-STATE.inicio)/60000);
+  return min+' min';
+}
+function firma(){return STATE.orden.join('\u00B7');}
+function codigoVerif(){
+  var s=firma()+'|'+STATE.inicio+'|'+STATE.fin+'|'+STATE.alumno+'|'+(STATE.intento||1);
+  var h=5381;
+  for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}
+  return Math.abs(h).toString(36).toUpperCase();
+}
+function mostrarResultados(){
+  var p=puntajes();
+  $('rPuntaje').textContent=p.total;
+  $('rN1').textContent=p.porNivel[1]+' / 24';
+  $('rN2').textContent=p.porNivel[2]+' / 24';
+  $('rN3').textContent=p.porNivel[3]+' / 24';
+  $('rN4').textContent=p.porNivel[4]+' / 24';
+  $('rDatos').innerHTML='<strong>'+STATE.alumno+'</strong> \u2014 '+STATE.division
+    +'<br>Inicio: '+fmtFecha(STATE.inicio)+' \u00B7 Fin: '+fmtFecha(STATE.fin)+' \u00B7 Duraci\u00F3n: '+fmtDuracion();
+  mostrarVista('vResultados');
+}
+function armarInforme(){
+  var p=puntajes();
+  var filas='';var num=0;var nivelPrevio=0;var sub={1:0,2:0,3:0,4:0};
+  var LABEL_A={C:'Converge',D:'Diverge',A:'Conv. absolutamente',K:'Conv. condicionalmente'};
+  for(var i=0;i<STATE.orden.length;i++){
+    var e=porId(STATE.orden[i]);var r=STATE.resp[e.id];var ev=evaluar(e.id);
+    if(e.nivel!==nivelPrevio&&nivelPrevio!==0){
+      filas+='<tr class="isubtot"><td colspan="4">Subtotal '+NOMBRES_NIVEL[nivelPrevio]+'</td><td>'+sub[nivelPrevio]+' / 24</td></tr>';
+    }
+    if(e.nivel!==nivelPrevio)nivelPrevio=e.nivel;
+    sub[e.nivel]+=ev.pts;num++;
+    var ops=e.opsB||CRITERIOS;
+    filas+='<tr><td>'+num+'</td><td>'+e.enunInf+'</td><td>'+LABEL_A[r.a]+'</td><td>'+ops[r.b]+'</td><td>'+ev.pts+' / 6</td></tr>';
+  }
+  filas+='<tr class="isubtot"><td colspan="4">Subtotal '+NOMBRES_NIVEL[nivelPrevio]+'</td><td>'+sub[nivelPrevio]+' / 24</td></tr>';
+  var inf=$('informe');
+  inf.innerHTML=
+    '<div class="ifila" style="align-items:center">'
+    +'<div><div class="imarca"><span class="dot"></span><span class="m1">laboratorio</span><span class="m2">best</span><span class="m3">-IA</span></div>'
+    +'<div style="font-size:10px;color:#444">Prof. Ariel L. Cardozo Delgado \u00B7 Escuela Philips</div></div>'
+    +'<div style="text-align:right;font-size:11px">Laboratorio<br><strong>Convergencia de Series</strong></div></div>'
+    +'<h2>Informe de actividad</h2>'
+    +'<div class="ifila"><span><strong>Alumno/a:</strong> '+STATE.alumno+'</span><span><strong>Divisi\u00F3n:</strong> '+STATE.division+'</span></div>'
+    +'<div class="ifila"><span><strong>Inicio:</strong> '+fmtFecha(STATE.inicio)+'</span><span><strong>Fin:</strong> '+fmtFecha(STATE.fin)+'</span><span><strong>Duraci\u00F3n:</strong> '+fmtDuracion()+'</span></div>'
+    +'<table><thead><tr><th style="width:5%">#</th><th style="width:40%">Serie</th><th style="width:15%">Respuesta 1</th><th style="width:28%">Respuesta 2</th><th style="width:12%">Puntos</th></tr></thead>'
+    +'<tbody>'+filas
+    +'<tr class="isubtot"><td colspan="4">Completar la actividad</td><td>'+(p.completo?4:0)+' / 4</td></tr>'
+    +'<tr class="isubtot"><td colspan="4" style="font-size:13px">PUNTAJE TOTAL</td><td style="font-size:13px">'+p.total+' / 100</td></tr>'
+    +'</tbody></table>'
+    +'<p class="isello">Este informe registra las respuestas elegidas por el alumno en su primer y \u00FAnico intento; no incluye las respuestas correctas. '
+    +'Combinaci\u00F3n sorteada: '+firma()+' \u00B7 Intento N.\u00BA '+(STATE.intento||1)+' \u00B7 C\u00F3digo de verificaci\u00F3n: '+codigoVerif()+' \u00B7 Generado: '+fmtFecha(Date.now())+'</p>';
+  kat(inf);
+}
+function imprimir(){
+  armarInforme();
+  setTimeout(function(){window.print();},350);
+}
+
+/* ================= DESCARGA DIRECTA DEL PDF ================= */
+var LIBS_PDF=['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+              'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'];
+function cargarScript(url){
+  return new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=url;
+    s.onload=function(){res();};s.onerror=function(){rej(new Error('no cargo '+url));};
+    document.head.appendChild(s);
+    setTimeout(function(){rej(new Error('timeout '+url));},9000);
+  });
+}
+function asegurarLibsPDF(){
+  if(window.html2canvas&&window.jspdf)return Promise.resolve();
+  return Promise.all(LIBS_PDF.map(cargarScript));
+}
+function nombreArchivo(){
+  var base=('Informe_'+(STATE.alumno||'alumno')+'_'+(STATE.division||'')+'_intento'+(STATE.intento||1));
+  return base.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_')+'.pdf';
+}
+function descargarPDF(){
+  armarInforme();
+  var msg=$('msgDescarga');msg.classList.remove('oculto-suave');msg.textContent='Generando el PDF\u2026';
+  var inf=$('informe');
+  var fin=function(){msg.classList.add('oculto-suave');inf.classList.remove('captura');};
+  var fallback=function(){
+    fin();
+    msg.classList.remove('oculto-suave');
+    msg.textContent='No se pudo generar la descarga autom\u00E1tica; se abre el di\u00E1logo de impresi\u00F3n: eleg\u00ED \u201CGuardar como PDF\u201D.';
+    setTimeout(function(){window.print();},400);
+  };
+  var listoFonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  asegurarLibsPDF().then(function(){return listoFonts;}).then(function(){
+    inf.classList.add('captura');
+    return new Promise(function(r){setTimeout(r,300);}); /* deja asentar KaTeX y layout */
+  }).then(function(){
+    return window.html2canvas(inf,{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:inf.scrollWidth});
+  }).then(function(canvas){
+    var JS=window.jspdf.jsPDF;
+    var pdf=new JS('p','mm','a4');
+    var anchoMM=210,altoMM=297,margen=8;
+    var anchoUtil=anchoMM-2*margen;
+    var altoPagPx=Math.floor(canvas.width*( (altoMM-2*margen)/anchoUtil ));
+    if(canvas.height<=altoPagPx){
+      var hMM=canvas.height*anchoUtil/canvas.width;
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',margen,margen,anchoUtil,hMM);
+    }else{
+      var offset=0,pag=0;
+      while(offset<canvas.height){
+        var franja=Math.min(altoPagPx,canvas.height-offset);
+        var c2=document.createElement('canvas');c2.width=canvas.width;c2.height=franja;
+        c2.getContext('2d').drawImage(canvas,0,offset,canvas.width,franja,0,0,canvas.width,franja);
+        if(pag>0)pdf.addPage();
+        pdf.addImage(c2.toDataURL('image/jpeg',0.94),'JPEG',margen,margen,anchoUtil,franja*anchoUtil/canvas.width);
+        offset+=franja;pag++;
+      }
+    }
+    pdf.save(nombreArchivo());
+    fin();
+  }).catch(function(e){fallback();});
+}
+
+/* ================= RESET ================= */
+function showResetModal(){$('modalReset').classList.add('abierto');}
+function closeResetModal(){$('modalReset').classList.remove('abierto');}
+function doReset(){
+  borrar();
+  STATE={alumno:'',division:'',inicio:null,fin:null,orden:[],resp:{}};
+  pend={};
+  closeResetModal();
+  $('listaEj').innerHTML='';
+  $('btnVerResultados').classList.add('oculto-suave');
+  $('inNombre').value='';$('inDiv').value='';
+  actualizarProgreso();
+  irPortada();
+}
+
+/* ================= INICIO ================= */
+function comenzar(){
+  var nom=$('inNombre').value.trim();
+  var div=$('inDiv').value;
+  if(!nom||!div){$('errPortada').classList.remove('oculto-suave');return;}
+  $('errPortada').classList.add('oculto-suave');
+  STATE.alumno=nom;STATE.division=div;
+  var nInt=leerIntentos()+1;guardarIntentos(nInt);STATE.intento=nInt;
+  STATE.inicio=Date.now();
+  STATE.orden=sortear();
+  STATE.resp={};STATE.fin=null;
+  save();
+  render();
+  actualizarProgreso();
+  mostrarVista('vActividad');
+}
+function init(){
+  $('btnComenzar').addEventListener('click',comenzar);
+  $('btnInicio').addEventListener('click',irPortada);
+  $('btnContinuar').addEventListener('click',function(){mostrarVista('vActividad');});
+  $('btnResetPortada').addEventListener('click',showResetModal);
+  $('listaEj').addEventListener('click',clickLista);
+  $('btnVerResultados').addEventListener('click',mostrarResultados);
+  $('btnVolverEj').addEventListener('click',function(){mostrarVista('vActividad');});
+  $('btnImprimir').addEventListener('click',imprimir);
+  $('btnDescargar').addEventListener('click',descargarPDF);
+  $('btnAbrirReset').addEventListener('click',showResetModal);
+  $('btnCancelarReset').addEventListener('click',closeResetModal);
+  $('btnConfirmarReset').addEventListener('click',doReset);
+  $('modalReset').addEventListener('click',function(ev){if(ev.target===$('modalReset'))closeResetModal();});
+  var estadoValido=load()&&Array.isArray(STATE.orden)&&STATE.orden.length===16&&
+    STATE.orden.every(function(id){return !!porId(id);});
+  if(estadoValido){
+    render();
+    restoreMarks();
+    if(todasConfirmadas()){$('btnVerResultados').classList.remove('oculto-suave');}
+    mostrarVista('vActividad');
+  }else{
+    mostrarVista('vPortada');
+  }
+  actualizarProgreso();
+}
+window.addEventListener('load',init);
+window.showResetModal=showResetModal;window.doReset=doReset;window.closeResetModal=closeResetModal;
+/* hook para suites de validación (jsdom / Playwright); no agrega información que no esté ya en el fuente */
+window.__LAB={BANCO:BANCO,CRITERIOS:CRITERIOS,CUPOS:CUPOS,sortear:sortear,evaluar:evaluar,puntajes:puntajes,descargarPDF:descargarPDF,nombreArchivo:nombreArchivo,get STATE(){return STATE;}};
+})();
+</script>
+</body>
+</html>
